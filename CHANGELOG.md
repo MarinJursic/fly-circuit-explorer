@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 · 8 December 2026
+
+Added a silent walkthrough of a correct match, a wrong match and the full study results. The README now explains why comparing cells across two brain maps is useful.
+
 ## 1.2.0 · 8 December 2026
 
 Added a prediction-first viewer with four measured query pairs and 12 source-verified 3D skeletons. Both matching methods use the exact retrieved reference. Added a silent showcase, simpler results table and diagram, source rebuild and camera/keyboard checks.

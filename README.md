@@ -1,14 +1,18 @@
 # Fly Circuit Explorer
 
-Compare a neuron from one fruit fly with its closest match in another. Rotate the two reconstructions together, then switch between **Shape** and **Shape + wiring** to see which neuron each method picks.
+**Can you recognize the same kind of brain cell in two different fruit flies?** Open one of four examples to see a cell from one fly beside its closest match in another. You can rotate them together, then ask for a second match that also takes their wiring into account.
 
-[![Silent recording of two reconstructed neurons rotating together. The amber reference changes when the prediction method changes.](docs/media/Neuron-matches.gif)](https://github.com/MarinJursic/fly-circuit-explorer/releases/download/v1.2.0/Neuron-matches.mp4)
+Researchers comparing two brain maps need to decide which cells correspond. This tool lets them inspect a proposed match and see when two methods disagree. We tested the methods on cells that scientists had already labeled, so we could check how often each method picked the right kind.
 
-[Download the offline explorer](https://github.com/MarinJursic/fly-circuit-explorer/releases/latest/download/Neural-Circuit-Atlas.html) · [Watch the 9-second video](https://github.com/MarinJursic/fly-circuit-explorer/releases/download/v1.2.0/Neuron-matches.mp4)
+[![Walkthrough of the live explorer. An EPG cell stays on the left. Switching from Shape to Shape + wiring changes the match on the right from EPG to FC2A. Study opens the results for all 843 cells.](docs/media/How-it-works.gif)](https://github.com/MarinJursic/fly-circuit-explorer/releases/download/v1.2.1/How-it-works.mp4)
+
+In the clip, **EPG** and **FC2A** are names for two different kinds of cells. Watch the cell on the right when the pointer clicks **Shape + wiring**. The cell on the left stays the same, but its suggested match changes from the correct type to a different one.
+
+[Watch the 16-second walkthrough](https://github.com/MarinJursic/fly-circuit-explorer/releases/download/v1.2.1/How-it-works.mp4) · [Download the offline explorer](https://github.com/MarinJursic/fly-circuit-explorer/releases/latest/download/Neural-Circuit-Atlas.html)
 
 ## What the results show
 
-**Shape gave the best first match.** Of 843 FlyWire neurons, 726 retrieved a hemibrain neuron with the same published type using shape alone. Adding connection counts and learned wiring patterns brought that down to 330. The wiring features in this experiment made matching across these two flies harder.
+**Shape alone picked the right kind for 726 of 843 cells.** When we added connection counts and wiring patterns, the number fell to **330 of 843**. For these two flies, shape was the more reliable guide.
 
 | Information used to find the match | Correct first matches | Average accuracy by type |
 | --- | ---: | ---: |
@@ -19,7 +23,7 @@ Compare a neuron from one fruit fly with its closest match in another. Rotate th
 
 Each of the 61 types gets equal weight in the last column. A correct match means the two published type labels agree. These scores come from one held-out fly and measure agreement with its annotations. They do not establish what a neuron does.
 
-**Try the first pair.** The grey FlyWire neuron is an EPG. Shape picks another EPG. Switch on wiring and the amber neuron changes to an FC2A, a different type. The third pair shows the opposite outcome. Wiring recovers a PFNa that shape alone missed. The four illustrated cases were chosen to show different outcomes. The table covers all 843 queries.
+Wiring helped in some individual cases. In the third pair, it correctly matched a PFNa cell that shape alone missed. The four pairs in the viewer illustrate different outcomes. The table counts every test cell.
 
 ## How a prediction works
 

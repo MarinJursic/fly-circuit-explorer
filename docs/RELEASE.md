@@ -1,5 +1,3 @@
-Fly Circuit Explorer opens on two reconstructed neurons. Rotate them together, change the matching method and inspect the actual reference body it retrieves.
+Fly Circuit Explorer v1.2.1 adds a 16-second walkthrough to the README. It shows a real EPG neuron, the change in its proposed match when wiring is included, and the results for all 843 test cells.
 
-Four examples illustrate a shape-only win, a wiring-assisted recovery and agreement. The full benchmark covers 843 FlyWire queries and 61 types. Shape alone scored 88.6% average first-match accuracy by type. Adding counts and learned wiring scored 42.5%.
-
-Open **Neural-Circuit-Atlas.html** in a browser for the offline viewer. **Neuron-matches.mp4** is a silent nine-second recording. The release includes the full benchmark results, stability certificates and checksums. Data and credits are in NOTICE.md.
+Open **Neural-Circuit-Atlas.html** to explore the cells offline. **How-it-works.mp4** shows the controls and results. **Neuron-matches.mp4** shows the rotating cells with the labels hidden. The release includes the benchmark results, stability certificates and checksums. Sources and data licenses are in NOTICE.md.
