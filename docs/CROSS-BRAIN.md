@@ -4,7 +4,7 @@ The original compass-circuit pilot classified all 106 MaleCNS neurons when the r
 
 ## Locked evaluation
 
-The [timestamped protocol](https://github.com/MarinJursic/fly-circuit-explorer/commit/28ed8bae0a1e0672cef1373fdb922247bebb3ffe) preceded scoring. A feasibility screen found 74 exact-name candidate types before quality filters. The evaluated subset has 61 types with at least four eligible examples in each specimen. The tissues share a central-complex annotation. The movies and browser skeletons are seven MaleCNS compass neurons. The larger comparative cohort is used for analysis.
+The [timestamped protocol](https://github.com/MarinJursic/fly-circuit-explorer/commit/28ed8bae0a1e0672cef1373fdb922247bebb3ffe) preceded scoring. A feasibility screen found 74 exact-name candidate types before quality filters. The evaluated subset has 61 types with at least four eligible examples in each specimen. The tissues share a central-complex annotation. The opening view illustrates four cross-brain queries with their actual reference skeletons. The separate circuit view contains seven MaleCNS compass neurons.
 
 | Selection | MaleCNS development | Hemibrain gallery | FlyWire test |
 | --- | ---: | ---: | ---: |
@@ -38,7 +38,7 @@ The graph for each specimen sums all available regional contacts for each direct
 
 Adding transport to NBLAST plus counts gained 77 queries and lost 90. Its macro increase was 2.49 percentage points. Resampling the 61 types with replacement 10,000 times gave a descriptive 95% interval of −4.52 to +9.25 points. Relative to NBLAST alone, the full fusion gained 51, lost 447 and dropped 46.13 macro points. On 269 queries from families excluded from metric fitting, morphology reached 88.4% macro and full fusion reached 41.4%. This interval describes sensitivity to type composition in one test fly. It cannot characterize animal-to-animal variability.
 
-**Example.** FlyWire 720575940602747360 is curated hDeltaJ. NBLAST retrieved hDeltaJ body 1320713170. Transport retrieved hDeltaH body 1039081028 at distance 0.03408, only 0.00011 ahead of hDeltaA body 634595283. The calibrated wiring rule abstained. The combined ranking also returned hDeltaH. [Every prediction](../research/data/predictions.csv) · [Per-type scores and risk–coverage points](../research/data/metrics.json)
+**Example.** FlyWire 720575940602747360 is curated hDeltaJ. NBLAST retrieved hDeltaJ body 1320713170. Transport retrieved hDeltaH body 1039081028 at distance 0.03408, only 0.00011 ahead of hDeltaA body 634595283. The calibrated wiring rule abstained. The combined ranking also returned hDeltaH. [Per-type scores and risk–coverage points](../research/data/metrics.json)
 
 ## Exploratory results
 

@@ -1,7 +1,5 @@
-Explore seven reconstructed compass neurons in 3D, then inspect a cross-brain retrieval benchmark covering 843 FlyWire queries and 61 curated types.
+Fly Circuit Explorer opens on two reconstructed neurons. Rotate them together, change the matching method and inspect the actual reference body it retrieves.
 
-Full-skeleton NBLAST recovered 88.6% macro top-1. Equal-rank fusion of morphology, counts and learned wiring recovered 42.5%. The finite-mass robustness analysis certified 352 predictions at 5% deletion, including 280 incorrect matches.
+Four examples illustrate a shape-only win, a wiring-assisted recovery and agreement. The full benchmark covers 843 FlyWire queries and 61 types. Shape alone scored 88.6% average first-match accuracy by type. Adding counts and learned wiring scored 42.5%.
 
-Download **Neural-Circuit-Atlas.html** and open it locally for the complete interactive study. The release includes the locked-comparison metrics, every query prediction, stability certificates and SHA-256 checksums. The source archives contain the compact inputs, reproducible analysis, methods, additional controls and tests.
-
-Attribution and release-specific data terms are in NOTICE.md. The project evaluates agreement with curated annotations across three reconstructed animals.
+Open **Neural-Circuit-Atlas.html** in a browser for the offline viewer. **Neuron-matches.mp4** is a silent nine-second recording. The release includes the full benchmark results, stability certificates and checksums. Data and credits are in NOTICE.md.

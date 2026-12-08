@@ -1,6 +1,8 @@
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./style.css";
 import { mountStudy } from "./study.js";
+import { mountSpecimens } from "./specimens.js";
+import "./specimens.css";
 import { Viewer } from "./viewer.js";
 import { icon, hydrateIcons } from "./icons.js";
 
@@ -28,12 +30,24 @@ async function load(file) {
 }
 hydrateIcons();
 
+function specimenSources(gallery) {
+  const panel = document.getElementById("specimens");
+  const source = (key) => gallery.bodies[panel.dataset[key]].source;
+  return (
+    '<h2 id="dialog-title">Specimen sources</h2><p>The query is a FlyWire v783 skeleton. The prediction is the exact body retrieved from Janelia’s hemibrain v1.2 gallery. Each drawing uses its own principal axes and shares a scale with the other body. Drag either to rotate the pair.</p><div class="source-links"><a href="' +
+    source("query") +
+    '">Selected FlyWire skeleton</a><a href="' +
+    source("match") +
+    '">Selected hemibrain SWC</a></div><p>FlyWire Consortium, Schlegel and colleagues, and Janelia FlyEM. Coordinates converted to micrometres and rendered under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>'
+  );
+}
 async function run() {
-  const [data, results, study, extra] = await Promise.all([
+  const [data, results, study, extra, gallery] = await Promise.all([
     load("circuit"),
     load("results"),
     load("transfer"),
     load("diagnostics"),
+    load("specimens"),
   ]);
   const bodies = new Map(data.neurons.map((n) => [n.id, n]));
   let selected = data.anchor,
@@ -49,11 +63,6 @@ async function run() {
   }
   $("n-neurons").textContent = String(bodies.size).padStart(2, "0");
   $("n-edges").textContent = data.edges.length;
-  $("exp-support").textContent =
-    study.test +
-    " FlyWire queries · " +
-    study.types +
-    " types · hemibrain reference";
   const metric = (title, val, cls) =>
     '<div class="metric ' +
     cls +
@@ -64,10 +73,6 @@ async function run() {
     '</strong><div class="track"><div style="width:' +
     val * 100 +
     '%"></div></div></div>';
-  $("comparison").innerHTML =
-    metric("Full-skeleton morphology", study.models.nblast.macro, "combined") +
-    metric("Morphology + wiring", study.models.primary.macro, "base") +
-    "<p>Macro top-1 accuracy</p>";
   function rows(dir = direction) {
     return data.edges
       .filter(([a, b]) => (dir === "in" ? b === selected : a === selected))
@@ -253,10 +258,7 @@ async function run() {
   $("zoom-in").onclick = () => viewer.scale(1.2);
   $("zoom-out").onclick = () => viewer.scale(1 / 1.2);
   $("reset-camera").onclick = () => viewer.reset();
-  $("navExplorer").onclick = () => {
-    $("workspace").scrollIntoView();
-    $("workspace").focus({ preventScroll: true });
-  };
+  mountSpecimens(gallery, () => viewer.schedule());
   const dialog = $("dialog");
   $("dismiss").onclick = () => dialog.close();
   dialog.addEventListener("click", (e) => {
@@ -382,7 +384,9 @@ async function run() {
           });
         else {
           $("dlg-content").innerHTML =
-            sources() +
+            (document.getElementById("specimens").hidden
+              ? sources()
+              : specimenSources(gallery)) +
             '<h3>Cross-brain benchmark</h3><p>FlyWire Consortium and Schlegel et al. supplied the connectivity, curated annotations and NBLAST scores. The reference wiring comes from Janelia FlyEM.</p><div class="source-links"><a href="https://zenodo.org/records/10676866">FlyWire connectivity</a><a href="https://zenodo.org/records/10877326">Published NBLAST scores</a><a href="https://www.janelia.org/project-team/flyem/hemibrain">Hemibrain release</a><a href="https://github.com/flyconnectome/flywire_annotations/releases/tag/v2.1.0">Annotation revision</a></div>';
         }
         dialog.showModal();
@@ -396,5 +400,8 @@ run().catch((error) => {
   $("status").className = "load-error";
   $("status").textContent =
     "The atlas data could not be loaded. Reload the page to try again.";
+  $("specimen-status").className = "load-error";
+  $("specimen-status").textContent =
+    "The neuron data could not be loaded. Reload to try again.";
   console.error(error);
 });

@@ -1,74 +1,78 @@
 # Fly Circuit Explorer
 
-Explore a fruit fly’s compass circuit in 3D and match neurons across flies.
+Compare a neuron from one fruit fly with its closest match in another. Rotate the two reconstructions together, then switch between **Shape** and **Shape + wiring** to see which neuron each method picks.
 
-**Cross-brain result.** Full-skeleton NBLAST reached **88.6% macro top-1** on 843 FlyWire neurons across 61 types. Combining morphology, connection counts and learned wiring distances reached **42.5%**. The original, easier within-fly pilot had reached 100% with shared partner identities.
+[![Silent recording of two reconstructed neurons rotating together. The amber reference changes when the prediction method changes.](docs/media/Neuron-matches.gif)](https://github.com/MarinJursic/fly-circuit-explorer/releases/download/v1.2.0/Neuron-matches.mp4)
 
-[Download the offline atlas](https://github.com/MarinJursic/fly-circuit-explorer/releases/latest/download/Neural-Circuit-Atlas.html) · [Study and limitations](docs/CROSS-BRAIN.md) · [Mathematical derivation](docs/STABILITY.md) · [Per-query results](research/data/predictions.csv)
+[Download the offline explorer](https://github.com/MarinJursic/fly-circuit-explorer/releases/latest/download/Neural-Circuit-Atlas.html) · [Watch the 9-second video](https://github.com/MarinJursic/fly-circuit-explorer/releases/download/v1.2.0/Neuron-matches.mp4)
 
-![The compass-circuit explorer with a selected reconstructed EPG neuron, directed partners and measured cross-brain retrieval scores](docs/screens/Desktop.png)
+## What the results show
 
-## Inspect the evidence
+**Shape gave the best first match.** Of 843 FlyWire neurons, 726 retrieved a hemibrain neuron with the same published type using shape alone. Adding connection counts and learned wiring patterns brought that down to 330. The wiring features in this experiment made matching across these two flies harder.
 
-1. Select any of seven reconstructed MaleCNS neurons in the canvas, list or inspector. Open an upstream or downstream partner to see the direction and published synapse count. Drag to rotate, or focus the canvas and use the arrow keys, +, − and Home.
-2. Open **View experiment → Inspect a match**. The first example is a FlyWire hDeltaJ neuron. Morphology retrieves hDeltaJ, while the combined ranking retrieves hDeltaH. The inspector exposes hemibrain reference IDs and the distance to the nearest competing transport type.
-3. Open **Stability** to examine guarantees under missing connections, then **MaleCNS pilot** to inspect the earlier lineage-held-out experiment. Escape closes the dialog and restores keyboard focus.
+| Information used to find the match | Correct first matches | Average accuracy by type |
+| --- | ---: | ---: |
+| Shape alone (NBLAST) | 726 / 843 | **88.6%** |
+| Shape + connection counts | 343 / 843 | 40.0% |
+| Shape + counts + learned wiring patterns | 330 / 843 | 42.5% |
+| Learned wiring patterns alone | 102 / 843 | 10.4% |
 
-[Match inspector](docs/screens/Cross-brain-match.png) · [Directed pair](docs/screens/Directed-connection.png) · [Mobile workspace](docs/screens/Mobile.png)
+Each of the 61 types gets equal weight in the last column. A correct match means the two published type labels agree. These scores come from one held-out fly and measure agreement with its annotations. They do not establish what a neuron does.
 
-## Research design
+**Try the first pair.** The grey FlyWire neuron is an EPG. Shape picks another EPG. Switch on wiring and the amber neuron changes to an FC2A, a different type. The third pair shows the opposite outcome. Wiring recovers a PFNa that shape alone missed. The four illustrated cases were chosen to show different outcomes. The table covers all 843 queries.
 
-| Specimen | Role | Neurons |
-| --- | --- | ---: |
-| Janelia hemibrain | Labeled gallery and supervised reference examples | 852 |
-| Janelia MaleCNS | Metric fitting and calibration on separate type-name families | 891 |
-| FlyWire 783 | Held-out query specimen | 843 |
+## How a prediction works
 
-The protocol was committed before scoring the FlyWire endpoint. Each query retrieved among the same 852 references. The study also tests anatomical region controls, kernel ridge classification, unknown-type rejection, missing connection weight and exact nearest-neighbor pruning. The exploratory analyses are identified in the report. These results measure curated-label agreement under three reconstruction pipelines. Physiological function and population-level performance require further evidence. [Frozen protocol](research/PROTOCOL.md) · [Coverage and pinned sources](research/data/coverage.json)
+```text
+FlyWire query                       852 hemibrain reference neurons
+      |                                          |
+      +--------------- compare each pair --------+
+                               |
+                +--------------+---------------+
+                |                              |
+         rank by 3D shape              rank by counts and
+             (NBLAST)                  wiring differences
+                |                              |
+                +--> Shape                     |
+                |                              |
+                +------ combine all ranks -----+--> Shape + wiring
+                Both methods return the top reference neuron.
+```
 
-![Cross-brain baseline comparison and numbers of correct and incorrect stable predictions](docs/screens/Study-results.png)
+A third fly, Janelia MaleCNS, supplied 891 neurons for fitting and calibration. The final FlyWire test was scored after the protocol was fixed. Type labels guided training and scored the final matches. They never entered the input features. **Circuit** opens seven MaleCNS compass neurons and their measured, directed connections. **Study** shows the full comparison and lets you inspect any query. [Frozen protocol](research/PROTOCOL.md) · [Full study](docs/CROSS-BRAIN.md) · [Mathematics and stability tests](docs/STABILITY.md)
 
-## Run the application
+## Run it
 
-Download the HTML release asset and open it locally, or use Node.js 22.12 or later.
+Open the downloaded HTML file in a browser to use it offline. To run from source, use Node.js 22.12 or later.
 
-~~~sh
+```sh
 npm ci
 npm run dev
-~~~
+```
 
-Open [the local workspace](http://127.0.0.1:4173). The checked-in derivatives support an offline session. Run `npm run build` for the static distribution or `npm run standalone` for the portable HTML.
+Open [the viewer on localhost](http://127.0.0.1:4173). Drag either neuron to rotate both. With a drawing focused, use the arrows to rotate, + and − to zoom, Home to reset, M to change methods and F to hide labels. Escape restores them.
 
-## Reproduce the research
+## Reproduce the results
 
-Use Python 3.9–3.12. The two compressed cross-brain input packs together occupy less than 1 MB. All ordinary evaluation runs work offline after dependency installation.
+Use Python 3.9–3.12. The compact inputs are included.
 
-~~~sh
+```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 python analysis/evaluate.py
 python -m research.run
 python -m unittest discover -s tests -p 'test_*.py'
-python -m research.search
-~~~
-
-For an independent source rebuild, run `python analysis/build.py` followed by `python -m research.run --from-source`. The latter verifies checksums, reads the public FlyWire and NBLAST archives and constructs the compact inputs. Allow about 1.4 GB of downloads plus temporary working memory. Full source files stay under ignored `work/`. For the figure, install `matplotlib==3.9.4` and run `python -m research.figure`.
-
-~~~sh
 npx playwright install chromium
 npm test
-npm run capture
-~~~
+```
 
-The browser suite builds the offline edition, checks the app against the measured results, tests keyboard interaction and accessible names, and exercises six viewport widths. To use an installed Google Chrome, set `PLAYWRIGHT_CHANNEL=chrome`. Raw-source integration tests run when the corresponding cache is present.
+For the illustrated pairs, run `python -m analysis.specimens` to fetch the 12 source skeletons and verify their hashes. The study also includes source rebuild commands, figure generation and exact search timings. [Build and verification guide](AGENTS.md)
 
-## Project guide
+## Sources
 
-| Question | Start here |
-| --- | --- |
-| What did each method learn? | [Study report](docs/CROSS-BRAIN.md) and [retrieval code](research/retrieve.py) |
-| What is mathematically guaranteed? | [Proofs and counterexamples](docs/STABILITY.md) |
-| Where do the 3D geometry and synaptic counts come from? | [Pilot methods](docs/METHODS.md) and [data attribution](NOTICE.md) |
-| How can I reuse or cite the case study? | [Product and results summary](docs/SUMMARY.md), [citation](CITATION.cff) and [terms](LICENSE) |
-| What changed in this version? | [Changelog](CHANGELOG.md) and [release notes](docs/RELEASE.md) |
+- FlyWire v783 provided the query reconstructions and their connections. [Whole-brain connectome](https://doi.org/10.1038/s41586-024-07558-y) · [Connectivity release](https://zenodo.org/records/10676866)
+- Janelia FlyEM provided the reference neurons and the male compass circuit. [Hemibrain v1.2](https://dvid.io/blog/release-v1.2/) · [MaleCNS v1.0](https://male-cns.janelia.org/download/)
+- Schlegel and colleagues published the cross-brain type annotations and shape scores used here. [Cell-typing paper](https://doi.org/10.1038/s41586-024-07686-5) · [Released NBLAST scores](https://zenodo.org/records/10877326) · [NBLAST method](https://doi.org/10.1016/j.neuron.2016.06.012)
+
+[Data and asset licenses](NOTICE.md) · [Software license](LICENSE) · [Citation](CITATION.cff)

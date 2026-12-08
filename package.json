@@ -1,6 +1,6 @@
 {
   "name": "neural-circuit-atlas",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "test": "npm run standalone && playwright test",
     "capture": "npm run standalone && node tests/capture.mjs",
-    "standalone": "npm run build && node scripts/standalone.mjs"
+    "standalone": "npm run build && node scripts/standalone.mjs",
+    "showcase": "npm run standalone && node scripts/showcase.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -9,7 +9,7 @@ const read = (name) =>
 const c = read("circuit"),
   r = read("results");
 async function enter(page) {
-  await page.goto("/");
+  await page.goto("/#circuit");
   await expect(page.locator("#canvas")).toHaveAttribute(
     "data-visible",
     String(c.neurons.length),
@@ -75,7 +75,7 @@ test("2D list, keyboard, camera reset and canvas picking", async ({ page }) => {
     "true",
   );
   await page.locator("#spatial").click();
-  const canvas = page.locator("canvas");
+  const canvas = page.locator("#canvas");
   await canvas.focus();
   const before = await canvas.getAttribute("data-camera");
   await page.keyboard.press("ArrowRight");
@@ -111,11 +111,19 @@ test("rendered accuracy, all folded scores, false match and modal focus", async 
 }) => {
   await enter(page);
   const percent = (x) => (x * 100).toFixed(1) + "%";
-  await expect(page.locator("#comparison strong")).toHaveText([
-    percent(read("transfer").models.nblast.macro),
-    percent(read("transfer").models.primary.macro),
-  ]);
-  await page.locator(".exp-open").click();
+  await page.locator('nav [data-dialog="experiment"]').click();
+  const measured = read("transfer").models;
+  for (const [index, method] of [
+    "nblast",
+    "shapeDegree",
+    "primary",
+    "degree",
+    "fixed",
+    "learned",
+  ].entries())
+    await expect(
+      page.locator("#study-page tbody tr").nth(index).locator("td").first(),
+    ).toHaveText(percent(measured[method].macro));
   await page.getByRole("button", { name: "MaleCNS pilot" }).click();
   for (const f of r.folds) {
     await page.selectOption("#fold", f.group);
@@ -130,7 +138,7 @@ test("rendered accuracy, all folded scores, false match and modal focus", async 
   );
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog")).not.toBeVisible();
-  await expect(page.locator(".exp-open")).toBeFocused();
+  await expect(page.locator('nav [data-dialog="experiment"]')).toBeFocused();
 });
 test("source attribution and accessible interactive states", async ({
   page,
@@ -145,7 +153,7 @@ test("source attribution and accessible interactive states", async ({
       ).violations,
     ).toEqual([]);
   await check();
-  await page.locator('nav [data-dialog="sources"]').click();
+  await page.locator('#workspace [data-dialog="sources"]').click();
   await check();
   await expect(
     page.getByRole("link", { name: /Selected SWC/ }),
@@ -153,7 +161,7 @@ test("source attribution and accessible interactive states", async ({
   await page.locator("#dismiss").click();
   await page.locator(".edge-row").first().click();
   await check();
-  await page.locator(".exp-open").click();
+  await page.locator('nav [data-dialog="experiment"]').click();
   await check();
 });
 for (const width of [320, 390, 768, 820, 1024, 1440]) {
@@ -165,12 +173,15 @@ for (const width of [320, 390, 768, 820, 1024, 1440]) {
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
-      const canvas = await page.locator("canvas").boundingBox();
+      const canvas = await page.locator("#canvas").boundingBox();
       expect(canvas.width).toBeGreaterThan(240);
       expect(canvas.height).toBeGreaterThan(210);
       await page.locator(".edge-row").first().click();
       await expect(page.locator(".pair-path")).toBeVisible();
-      await expect(page.locator("canvas")).toHaveAttribute("data-visible", "2");
+      await expect(page.locator("#canvas")).toHaveAttribute(
+        "data-visible",
+        "2",
+      );
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
@@ -187,10 +198,15 @@ test("standalone opens offline with inline fonts, data and evidence", async ({
   await page.goto(
     pathToFileURL(path.resolve("outputs/Neural-Circuit-Atlas.html")).href,
   );
-  await expect(page.locator("canvas")).toHaveAttribute("data-visible", "7");
+  await expect(page.locator("#specimens")).toHaveAttribute(
+    "data-query",
+    read("specimens").cases[0].id,
+  );
+  await page.locator("#navExplorer").click();
+  await expect(page.locator("#canvas")).toHaveAttribute("data-visible", "7");
   await page.locator(".edge-row").first().click();
   await expect(page.locator(".weight strong")).toHaveText("133");
-  await page.locator('nav [data-dialog="sources"]').click();
+  await page.locator('#workspace [data-dialog="sources"]').click();
   await expect(
     page.getByRole("link", { name: "Source checksums" }),
   ).toHaveAttribute("href", /^blob:/);
@@ -203,7 +219,7 @@ test("cross-brain evidence, precise root IDs, uncertainty and keyboard access", 
   await enter(page);
   const study = read("transfer"),
     diagnostics = read("diagnostics");
-  await page.locator(".exp-open").click();
+  await page.locator('nav [data-dialog="experiment"]').click();
   await expect(page.locator("#study-page")).toContainText(
     study.test + " queries",
   );
@@ -228,5 +244,79 @@ test("cross-brain evidence, precise root IDs, uncertainty and keyboard access", 
     ).violations,
   ).toEqual([]);
   await page.keyboard.press("Escape");
-  await expect(page.locator(".exp-open")).toBeFocused();
+  await expect(page.locator('nav [data-dialog="experiment"]')).toBeFocused();
+});
+
+test("gallery displays the exact ranked bodies and offers a text-free camera", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const cases = read("specimens").cases;
+  for (const c of cases) {
+    await expect(page.locator("#query-id")).toHaveText(c.id);
+    for (const method of ["nblast", "primary"]) {
+      await page.locator('button[data-method="' + method + '"]').click();
+      await expect(page.locator("#match-id")).toHaveText(c[method]);
+      await expect(page.locator("#match-type")).toHaveText(c[method + "Type"]);
+    }
+    await page.locator("#case-next").click();
+  }
+  await expect(page.locator("#query-id")).toHaveText(cases[0].id);
+  const queryCanvas = page.locator("#query-drawing");
+  const pixelDigest = () =>
+    queryCanvas.evaluate((canvas) => canvas.toDataURL());
+  await queryCanvas.focus();
+  await page.keyboard.press("Home");
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  const resting = await pixelDigest();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(pixelDigest).not.toBe(resting);
+  await page.keyboard.press("Home");
+  await expect.poll(pixelDigest).toBe(resting);
+  await page.keyboard.press("+");
+  await expect.poll(pixelDigest).not.toBe(resting);
+  await page.keyboard.press("Home");
+  await page.locator("#focus-plates").click();
+  await expect(page.locator("figcaption").first()).toBeHidden();
+  await expect(page.locator(".folio-head")).toBeHidden();
+  await page.keyboard.press("m");
+  await expect(page.locator("#specimens")).toHaveAttribute(
+    "data-method",
+    "nblast",
+  );
+  await page.keyboard.press("]");
+  await expect(page.locator("#specimens")).toHaveAttribute(
+    "data-query",
+    cases[1].id,
+  );
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#focus-plates")).toBeFocused();
+  await page.locator(".credits").click();
+  await expect(
+    page.getByRole("link", { name: "Selected hemibrain SWC" }),
+  ).toHaveAttribute("href", new RegExp(cases[1].nblast + "_swc$"));
+});
+
+test("prediction gallery fits mobile and passes accessible names and contrast checks", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#query-type")).toHaveText("EPG");
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    const q = await page.locator("#query-drawing").boundingBox(),
+      r = await page.locator("#match-drawing").boundingBox();
+    if (width < 640) expect(r.y).toBeGreaterThan(q.y);
+    else expect(r.x).toBeGreaterThan(q.x);
+  }
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
 });

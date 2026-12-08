@@ -1,11 +1,9 @@
-# Neural Circuit Atlas
+# Fly Circuit Explorer
 
-Neural Circuit Atlas lets a visitor rotate seven reconstructed neurons in the fly’s compass circuit, follow 35 directed connections and inspect the synaptic evidence for each pair. A linked experiment shows what happens when a neuron from a different fly must be matched to its published type.
+Rotate a fruit-fly neuron beside its predicted match from another fly. Switch the matching method to see whether its shape and wiring point to the same published type.
 
-**Research result.** On 843 FlyWire queries and 852 hemibrain references spanning 61 central-complex types, published NBLAST morphology recovered 88.6% macro top-1. Equal-rank fusion of morphology, counts and learned wiring recovered 42.5%. Among 352 predictions certified stable at 5% deletion, 280 were wrong. Structural stability alone provided little evidence of a correct label.
+**Result.** Shape alone found the correct type for 726 of 843 held-out neurons. Combining shape, counts and learned wiring found 330. Giving each of the 61 types equal weight, the two methods scored 88.6% and 42.5%. The ranking change sometimes helped individual neurons, including the PFNa example in the viewer.
 
-**Method.** The protocol preceded final scoring. Three specimens provided gallery, development and test data. The study compares anonymous graph features, supervised metric learning, published morphology and regional profiles, with exact finite-mass stability bounds and query-level evidence. The 3D circuit geometry comes from MaleCNS v1.0. The conclusions concern these reconstructed brains and their published annotations. The study does not measure neural function.
+**Method.** Each query searched 852 hemibrain references. Another 891 MaleCNS neurons supplied development data. The four illustrated cases use the actual query and winning reference IDs. The full study reports every query, checks the effect of deleting connections and identifies matches that remain stable even when their predicted type is wrong. The findings describe label agreement in these specimens.
 
-**Case-study interaction.** Select an EPG neuron to inspect its directional evidence. Open the match inspector to see where morphology identified a real hDeltaJ query correctly and the combined ranking returned hDeltaH. The same workspace exposes aggregate results, model assumptions and the original four-type pilot.
-
-[Data attribution](../NOTICE.md) · [Study report](CROSS-BRAIN.md) · [Proof and counterexamples](STABILITY.md)
+[Sources](../NOTICE.md) · [Study](CROSS-BRAIN.md) · [Proofs and counterexamples](STABILITY.md)

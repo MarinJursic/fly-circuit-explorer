@@ -53,5 +53,6 @@ jobs:
           test "$(git log -1 --format=%s)" = "Release $version"
           cp research/data/metrics.json research/data/predictions.csv outputs/
           cp research/data/certificates.json outputs/
-          (cd outputs && sha256sum Neural-Circuit-Atlas.html metrics.json predictions.csv certificates.json > SHA256SUMS)
-          gh release create "$version" --target "$GITHUB_SHA" --title "Neural Circuit Atlas $version" --notes-file docs/RELEASE.md outputs/Neural-Circuit-Atlas.html outputs/metrics.json outputs/predictions.csv outputs/certificates.json outputs/SHA256SUMS
+          cp docs/media/Neuron-matches.mp4 outputs/
+          (cd outputs && sha256sum Neural-Circuit-Atlas.html metrics.json predictions.csv certificates.json Neuron-matches.mp4 > SHA256SUMS)
+          gh release create "$version" --target "$GITHUB_SHA" --title "Fly Circuit Explorer $version" --notes-file docs/RELEASE.md outputs/Neural-Circuit-Atlas.html outputs/metrics.json outputs/predictions.csv outputs/certificates.json outputs/SHA256SUMS outputs/Neuron-matches.mp4

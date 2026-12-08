@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 · 8 December 2026
+
+Added a prediction-first viewer with four measured query pairs and 12 source-verified 3D skeletons. Both matching methods use the exact retrieved reference. Added a silent showcase, simpler results table and diagram, source rebuild and camera/keyboard checks.
+
 ## 1.1.0 · 8 December 2026
 
 Added a protocol-locked, three-specimen retrieval benchmark, anonymous optimal-transport metric learning, published NBLAST, regional controls, supervised kernel classification and unknown-type rejection. Added deletion certificates, real counterexamples, paired evaluation, a cross-brain match inspector and reproducible release checks.

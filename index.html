@@ -3,44 +3,117 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Neural Circuit Atlas · Compass circuit</title>
+    <title>Fly Circuit Explorer · Neuron matches</title>
     <meta
       name="description"
       content="Inspect reconstructed fruit-fly compass neurons and compare neuron-type retrieval from anatomy and connectivity."
     />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
-    <meta name="theme-color" content="#131516" />
-    <meta property="og:title" content="Neural Circuit Atlas" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta property="og:title" content="Fly Circuit Explorer" />
     <meta
       property="og:description"
-      content="Explore Janelia MaleCNS reconstructions of the fruit-fly compass circuit."
+      content="Compare reconstructed fruit-fly neurons and see which published type each method predicts."
     />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
   </head>
   <body>
-    <a class="skip" href="#workspace">Skip to circuit explorer</a>
-    <header class="topbar">
-      <div class="topinner wrap">
-        <div class="brand">
-          <img src="/mark.svg" alt="" width="31" height="31" />Neural Circuit
-          Atlas
-        </div>
-        <nav aria-label="Workspace">
-          <button id="navExplorer" aria-current="page">Explorer</button
-          ><button data-dialog="experiment">Experiment</button
-          ><button data-dialog="sources">Sources</button>
-        </nav>
-        <a
-          class="release"
-          href="https://male-cns.janelia.org/download/"
-          target="_blank"
-          rel="noreferrer"
-          ><i data-icon="database"></i> MaleCNS v1.0 <i data-icon="external"></i
-        ></a>
-      </div>
+    <a class="skip" href="#specimens">Skip to neuron matches</a>
+    <header class="folio-head">
+      <a
+        class="wordmark"
+        href="#specimens"
+        aria-label="Fly Circuit Explorer home"
+        ><img src="/mark.svg" width="25" height="25" alt="" />Fly Circuit
+        Explorer</a
+      >
+      <nav aria-label="Workspace">
+        <button id="navMatches" aria-current="page">Matches</button
+        ><button id="navExplorer">Circuit</button
+        ><button data-dialog="experiment">Study</button>
+      </nav>
     </header>
-    <main class="wrap" id="workspace" tabindex="-1">
+    <main id="specimens" tabindex="-1">
+      <h1 class="sr">Neuron type matches across fruit flies</h1>
+      <section
+        class="plates"
+        aria-label="Compare a query neuron and its predicted match"
+      >
+        <figure class="specimen-plate">
+          <figcaption>
+            <span class="plate-role">Query <span> / </span> FlyWire</span>
+            <h2 id="query-type"></h2>
+          </figcaption>
+          <canvas
+            id="query-drawing"
+            tabindex="0"
+            aria-label="Query skeleton. Drag or use arrow keys to rotate both neurons. Use plus and minus to zoom. Press Home to reset."
+          ></canvas>
+          <span class="body-number" id="query-id"></span>
+        </figure>
+        <figure class="specimen-plate match-plate">
+          <figcaption>
+            <span class="plate-role"
+              >Prediction <span> / </span> Hemibrain</span
+            >
+            <h2 id="match-type"></h2>
+          </figcaption>
+          <canvas
+            id="match-drawing"
+            tabindex="0"
+            aria-label="Predicted reference skeleton. Drag or use arrow keys to rotate both neurons. Use plus and minus to zoom. Press Home to reset."
+          ></canvas>
+          <span class="body-number" id="match-id"></span>
+        </figure>
+      </section>
+      <div class="folio-controls">
+        <div class="case-picker">
+          <button
+            id="case-prev"
+            class="round-control prev"
+            aria-label="Previous specimen"
+          >
+            <i data-icon="chev"></i></button
+          ><span id="case-count"></span
+          ><button
+            id="case-next"
+            class="round-control"
+            aria-label="Next specimen"
+          >
+            <i data-icon="chev"></i>
+          </button>
+        </div>
+        <div class="model-picker" role="group" aria-label="Prediction method">
+          <button data-method="nblast" aria-pressed="true">Shape</button
+          ><button data-method="primary" aria-pressed="false">
+            Shape + wiring
+          </button>
+        </div>
+        <div class="folio-tools">
+          <button data-dialog="sources" class="credits">Sources</button
+          ><button
+            class="round-control"
+            id="focus-plates"
+            aria-label="Hide labels"
+            title="Hide labels (F)"
+          >
+            <i data-icon="expand"></i>
+          </button>
+        </div>
+      </div>
+      <p class="sr" id="specimen-status" role="status"></p>
+      <button
+        id="exit-focus"
+        class="round-control"
+        hidden
+        aria-label="Show labels"
+        title="Show labels (Escape)"
+      >
+        <i data-icon="collapse"></i>
+      </button>
+    </main>
+    <main class="wrap" id="workspace" tabindex="-1" hidden>
       <div class="mast">
         <div>
           <p class="crumb">
@@ -48,14 +121,10 @@
           </p>
           <h1>Compass circuit</h1>
         </div>
-        <div class="facts">
-          <div>
-            <strong id="n-neurons">–</strong><span>Neurons in view</span>
-          </div>
-          <div>
-            <strong id="n-edges">–</strong><span>Directed connections</span>
-          </div>
-        </div>
+        <p class="circuit-size">
+          <span id="n-neurons"></span> neurons ·
+          <span id="n-edges"></span> directed connections
+        </p>
       </div>
       <div class="workgrid">
         <section class="pane scene" aria-labelledby="scene-title">
@@ -120,29 +189,13 @@
             <div id="connections"></div>
           </div>
         </section>
-        <section
-          class="pane experiment-strip"
-          aria-labelledby="experiment-title"
-        >
-          <div class="exp-intro">
-            <p class="eyebrow">
-              <i data-icon="bars"></i> Cross-brain retrieval
-            </p>
-            <h2 id="experiment-title">Does wiring transfer across flies?</h2>
-            <p id="exp-support"></p>
-          </div>
-          <div class="comparison" id="comparison"></div>
-          <button class="text-btn exp-open" data-dialog="experiment">
-            View experiment <i data-icon="arrow"></i>
-          </button>
-        </section>
       </div>
       <footer>
         <span
           ><em class="dot small"></em> Janelia FlyEM
           <span class="slash">/</span> MaleCNS v1.0</span
         ><button class="text-btn" data-dialog="sources">
-          Data &amp; attribution <i data-icon="arrow"></i>
+          Sources <i data-icon="arrow"></i>
         </button>
       </footer>
       <p id="status" role="status" class="sr"></p>

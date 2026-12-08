@@ -19,7 +19,7 @@ const open = async (options) => {
     deviceScaleFactor: 2,
   });
   await page.goto(url);
-  await page.locator('canvas[data-visible="7"]').waitFor();
+  await page.locator("#specimens[data-query]").waitFor();
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(
     () =>
@@ -37,6 +37,9 @@ const capture = async (page, name, fullPage = false) => {
 try {
   const desktop = await open({ viewport: { width: 1440, height: 900 } });
   await capture(desktop, "Desktop");
+  await desktop.locator('button[data-method="primary"]').click();
+  await capture(desktop, "Prediction");
+  await desktop.locator("#navExplorer").click();
   await desktop.locator(".edge-row").first().click();
   await desktop.locator('canvas[data-visible="2"]').waitFor();
   await desktop.locator("#canvas").press("ArrowRight");
@@ -50,7 +53,7 @@ try {
       ),
   );
   await capture(desktop, "Directed-connection");
-  await desktop.locator(".exp-open").click();
+  await desktop.locator('nav [data-dialog="experiment"]').click();
   await desktop.getByRole("button", { name: "Inspect a match" }).click();
   await desktop.mouse.move(0, 0);
   await capture(desktop, "Cross-brain-match");
