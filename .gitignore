@@ -1,0 +1,9 @@
+work/
+outputs/
+.taste-skill/
+node_modules/
+dist/
+.venv/
+__pycache__/
+.DS_Store
+test-results/
