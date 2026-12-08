@@ -1,5 +1,6 @@
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./style.css";
+import { mountStudy } from "./study.js";
 import { Viewer } from "./viewer.js";
 import { icon, hydrateIcons } from "./icons.js";
 
@@ -28,7 +29,12 @@ async function load(file) {
 hydrateIcons();
 
 async function run() {
-  const [data, results] = await Promise.all([load("circuit"), load("results")]);
+  const [data, results, study, extra] = await Promise.all([
+    load("circuit"),
+    load("results"),
+    load("transfer"),
+    load("diagnostics"),
+  ]);
   const bodies = new Map(data.neurons.map((n) => [n.id, n]));
   let selected = data.anchor,
     direction = "in",
@@ -44,12 +50,10 @@ async function run() {
   $("n-neurons").textContent = String(bodies.size).padStart(2, "0");
   $("n-edges").textContent = data.edges.length;
   $("exp-support").textContent =
-    results.n +
-    " neurons · " +
-    Object.keys(results.labels).length +
-    " types · " +
-    results.folds.length +
-    " held-out lineages";
+    study.test +
+    " FlyWire queries · " +
+    study.types +
+    " types · hemibrain reference";
   const metric = (title, val, cls) =>
     '<div class="metric ' +
     cls +
@@ -61,8 +65,8 @@ async function run() {
     val * 100 +
     '%"></div></div></div>';
   $("comparison").innerHTML =
-    metric("Shape + location", results.shape.macro, "base") +
-    metric("With connectivity", results.combined.macro, "combined") +
+    metric("Full-skeleton morphology", study.models.nblast.macro, "combined") +
+    metric("Morphology + wiring", study.models.primary.macro, "base") +
     "<p>Macro top-1 accuracy</p>";
   function rows(dir = direction) {
     return data.edges
@@ -371,10 +375,15 @@ async function run() {
         $("dlg-category").textContent = exp
           ? "Retrieval experiment"
           : "Dataset";
-        $("dlg-content").innerHTML = exp ? experiment() : sources();
-        if (exp) {
-          foldData();
-          $("fold").onchange = foldData;
+        if (exp)
+          mountStudy(study, extra, experiment, () => {
+            foldData();
+            $("fold").onchange = foldData;
+          });
+        else {
+          $("dlg-content").innerHTML =
+            sources() +
+            '<h3>Cross-brain benchmark</h3><p>FlyWire Consortium and Schlegel et al. supplied the connectivity, curated annotations and NBLAST scores. The reference wiring comes from Janelia FlyEM.</p><div class="source-links"><a href="https://zenodo.org/records/10676866">FlyWire connectivity</a><a href="https://zenodo.org/records/10877326">Published NBLAST scores</a><a href="https://www.janelia.org/project-team/flyem/hemibrain">Hemibrain release</a><a href="https://github.com/flyconnectome/flywire_annotations/releases/tag/v2.1.0">Annotation revision</a></div>';
         }
         dialog.showModal();
         dialog.scrollTop = 0;

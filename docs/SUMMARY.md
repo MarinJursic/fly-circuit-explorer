@@ -1,9 +1,11 @@
 # Neural Circuit Atlas
 
-**Product description.** Neural Circuit Atlas is an interactive 3D explorer of the adult fruit fly’s compass circuit. It pairs seven reconstructed MaleCNS neurons with a keyboard-accessible list of 35 directed connections. Selecting a pair reveals its direction, published synapse count and both skeletons.
+Neural Circuit Atlas lets a visitor rotate seven reconstructed neurons in the fly’s compass circuit, follow 35 directed connections and inspect the synaptic evidence for each pair. A linked experiment shows what happens when a neuron from a different fly must be matched to its published type.
 
-**Result.** Across 106 neurons of four published types, shape and location retrieved the correct type in 83 cases. Adding directed connections to external partners recovered all 106. Macro top-1 accuracy rose from 72.7% to 100.0%. For example, anatomy matched PEN_b body 15176 to PEN_a body 18504. Adding wiring matched it to PEN_b body 40390.
+**Research result.** On 843 FlyWire queries and 852 hemibrain references spanning 61 central-complex types, published NBLAST morphology recovered 88.6% macro top-1. Equal-rank fusion of morphology, counts and learned wiring recovered 42.5%. Among 352 predictions certified stable at 5% deletion, 280 were wrong. Structural stability alone provided little evidence of a correct label.
 
-**Method and scope.** Each query searched neurons from the other three developmental lineage groups. All feature scaling and partner vocabularies were fit on reference bodies. Type names and lineage labels served only for cohort definition, grouping and scoring. This experiment evaluates similarity to published labels within one male fly. It shares external partners across folds and provides no independent evidence of behavioral function or cross-animal accuracy.
+**Method.** The protocol preceded final scoring. Three specimens provided gallery, development and test data. The study compares anonymous graph features, supervised metric learning, published morphology and regional profiles, with exact finite-mass stability bounds and query-level evidence. The 3D circuit geometry comes from MaleCNS v1.0. The conclusions concern these reconstructed brains and their published annotations. The study does not measure neural function.
 
-**Credit.** MaleCNS v1.0, FlyEM at HHMI Janelia, University of Cambridge, MRC Laboratory of Molecular Biology and Google Research. The atlas converts and renders SWC centerlines, selects weighted pairs and computes the reported results. [Source files](https://male-cns.janelia.org/download/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+**Case-study interaction.** Select an EPG neuron to inspect its directional evidence. Open the match inspector to see where morphology identified a real hDeltaJ query correctly and the combined ranking returned hDeltaH. The same workspace exposes aggregate results, model assumptions and the original four-type pilot.
+
+[Data attribution](../NOTICE.md) · [Study report](CROSS-BRAIN.md) · [Proof and counterexamples](STABILITY.md)

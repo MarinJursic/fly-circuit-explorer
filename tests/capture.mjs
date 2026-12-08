@@ -50,6 +50,10 @@ try {
       ),
   );
   await capture(desktop, "Directed-connection");
+  await desktop.locator(".exp-open").click();
+  await desktop.getByRole("button", { name: "Inspect a match" }).click();
+  await desktop.mouse.move(0, 0);
+  await capture(desktop, "Cross-brain-match");
   const mobile = await open({
     viewport: { width: 390, height: 844 },
     isMobile: true,

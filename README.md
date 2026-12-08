@@ -1,68 +1,74 @@
 # Neural Circuit Atlas
 
-Explore seven reconstructed neurons in the adult male fruit fly’s compass circuit. Select a skeleton or a row to inspect upstream and downstream partners, isolate a directed connection, and read its published synapse count. The experiment beside the viewer compares anatomy with anatomy plus connectivity for published type retrieval.
+Explore the fruit fly’s compass circuit in 3D, follow a directed synaptic connection, and inspect how a neuron from another fly was matched to its published type.
 
-![Compass circuit explorer](docs/screens/Desktop.png)
+**Cross-brain result.** Full-skeleton NBLAST reached **88.6% macro top-1** on 843 FlyWire neurons across 61 types. Combining morphology, connection counts and learned wiring distances reached **42.5%**. The original, easier within-fly pilot had reached 100% with shared partner identities.
 
-## Run
+[Download the offline atlas](https://github.com/MarinJursic/neural-circuit-atlas/releases/latest/download/Neural-Circuit-Atlas.html) · [Study and limitations](docs/CROSS-BRAIN.md) · [Mathematical derivation](docs/STABILITY.md) · [Per-query results](research/data/predictions.csv)
 
-Use Node.js 22.12 or later and npm. The small, attributed MaleCNS derivatives are included. Running the application uses local files and requires no neuPrint account.
+![The compass-circuit explorer with a selected reconstructed EPG neuron, directed partners and measured cross-brain retrieval scores](docs/screens/Desktop.png)
 
-```sh
+## Inspect the evidence
+
+1. Select any of seven reconstructed MaleCNS neurons in the canvas, list or inspector. Open an upstream or downstream partner to see the direction and published synapse count. Drag to rotate, or focus the canvas and use the arrow keys, +, − and Home.
+2. Open **View experiment → Inspect a match**. The first example is a FlyWire hDeltaJ neuron. Morphology retrieves hDeltaJ, while the combined ranking retrieves hDeltaH. The inspector exposes hemibrain reference IDs and the distance to the nearest competing transport type.
+3. Open **Stability** to examine guarantees under missing connections, then **MaleCNS pilot** to inspect the earlier lineage-held-out experiment. Escape closes the dialog and restores keyboard focus.
+
+[Match inspector](docs/screens/Cross-brain-match.png) · [Directed pair](docs/screens/Directed-connection.png) · [Mobile workspace](docs/screens/Mobile.png)
+
+## Research design
+
+| Specimen | Role | Neurons |
+| --- | --- | ---: |
+| Janelia hemibrain | Labeled gallery and supervised reference examples | 852 |
+| Janelia MaleCNS | Metric fitting and calibration on separate type-name families | 891 |
+| FlyWire 783 | Held-out query specimen | 843 |
+
+The protocol was committed before scoring the FlyWire endpoint. Each query retrieved among the same 852 references. The study also tests anatomical region controls, kernel ridge classification, unknown-type rejection, missing connection weight and exact nearest-neighbor pruning. The exploratory analyses are identified in the report. These results measure curated-label agreement under three reconstruction pipelines. Physiological function and population-level performance require further evidence. [Frozen protocol](research/PROTOCOL.md) · [Coverage and pinned sources](research/data/coverage.json)
+
+![Cross-brain baseline comparison and numbers of correct and incorrect stable predictions](docs/screens/Study-results.png)
+
+## Run the application
+
+Download the HTML release asset and open it locally, or use Node.js 22.12 or later.
+
+~~~sh
 npm ci
 npm run dev
-```
+~~~
 
-Open [the local explorer](http://127.0.0.1:4173). For a deployable static directory, run `npm run build` and serve `dist/`. For a double-clickable offline file, run `npm run standalone` and open `outputs/Neural-Circuit-Atlas.html`. The latter embeds the skeletons, scores, fonts and source manifest.
+Open [the local workspace](http://127.0.0.1:4173). The checked-in derivatives support an offline session. Run `npm run build` for the static distribution or `npm run standalone` for the portable HTML.
 
-## Inspect the circuit
+## Reproduce the research
 
-- Drag the 3D view to rotate, use the wheel or zoom buttons to magnify, and click a centerline to select its neuron. With the canvas focused, use the arrow keys, +, − (hyphen), and Home.
-- The **List** view and **Selected neuron** menu select the same bodies as the canvas. Each instance includes a numerical body ID to distinguish repeated type and column labels.
-- Choose **Upstream** or **Downstream**, then a partner. The inspector identifies the presynaptic body, postsynaptic body and weight. **Inspect partner** makes that body the next starting point. Counts apply to the displayed subset at ≥10 synapses per directed pair.
-- **View experiment** exposes each held-out lineage, the hit counts per type and one false match. **Sources** links to the original SWC for the active body. Escape closes either dialog.
+Use Python 3.9–3.12. The two compressed cross-brain input packs together occupy less than 1 MB. All ordinary evaluation runs work offline after dependency installation.
 
-[Directed connection](docs/screens/Directed-connection.png) · [Mobile explorer](docs/screens/Mobile.png)
-
-## Measured result
-
-| Nearest-neuron retrieval | Correct / 106 | Macro top-1 |
-| --- | ---: | ---: |
-| Shape and location | 83 | 72.7% |
-| Shape, location and directed external partners | 106 | 100.0% |
-
-Each neuron was queried once against neurons from the other three developmental lineage groups. The macro score gives each of the four published types equal weight. On this single connectome, adding wiring improved the score by 27.3 percentage points. The features share external partner identities within the specimen. This is a label-retrieval experiment. Independent functional and cross-specimen validation are outside its scope.
-
-[Methods, counts and limitations](docs/METHODS.md) · [Reusable product and result summary](docs/SUMMARY.md) · [Design references and verification](docs/DESIGN.md)
-
-## Rebuild or rerun the analysis
-
-Use Python 3.9–3.12 and curl. These commands create an isolated environment, verify source hashes, regenerate both data files and recompute every held-out match.
-
-```sh
+~~~sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python analysis/build.py
 python analysis/evaluate.py
+python -m research.run
 python -m unittest discover -s tests -p 'test_*.py'
-```
+python -m research.search
+~~~
 
-To rerun only retrieval, start with the checked-in `public/data/benchmark.json` and run `python analysis/evaluate.py` in the same environment. The full rebuild fetches the 14 MB annotation table, six 4 MiB ranges from the weights table, and 106 individual SWCs totalling about 5.4 MB. Downloads are cached under the ignored `work/raw/` directory. The front end fetches only the circuit and results JSON on initial load.
+For an independent source rebuild, run `python analysis/build.py` followed by `python -m research.run --from-source`. The latter verifies checksums, reads the public FlyWire and NBLAST archives and constructs the compact inputs. Allow about 1.4 GB of downloads plus temporary working memory. Full source files stay under ignored `work/`. For the figure, install `matplotlib==3.9.4` and run `python -m research.figure`.
 
-## Browser verification and captures
-
-```sh
-npm ci
+~~~sh
 npx playwright install chromium
 npm test
 npm run capture
-```
+~~~
 
-On a machine with Google Chrome installed, `PLAYWRIGHT_CHANNEL=chrome npm test` and `PLAYWRIGHT_CHANNEL=chrome npm run capture` use the installed browser. The suite builds the offline edition, serves a production build on loopback port 4184, checks all displayed bodies in both directions, exercises pointer and keyboard selection, verifies the UI against the experiment, audits four interactive states with axe, opens the standalone offline, and checks widths from 320 to 1440 px. Captures are saved to `outputs/` and `docs/screens/`.
+The browser suite builds the offline edition, checks the app against the measured results, tests keyboard interaction and accessible names, and exercises six viewport widths. To use an installed Google Chrome, set `PLAYWRIGHT_CHANNEL=chrome`. Raw-source integration tests run when the corresponding cache is present.
 
-## Data and assets
+## Project guide
 
-The data come from **MaleCNS v1.0**, released 8 June 2026 by FlyEM at HHMI Janelia, the University of Cambridge, the MRC Laboratory of Molecular Biology and Google Research. The project converts and selects their reconstructed skeletons, filters their body-pair weights, and computes features and retrieval results. Derived data and the rendered reconstructions retain **CC BY 4.0** attribution. [Release files and licence](https://male-cns.janelia.org/download/) · [Release history](https://male-cns.janelia.org/release/) · [Berg et al., Cell (2026)](https://doi.org/10.1016/j.cell.2026.08.015) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-
-The application mark, control icons and interface are original. Inter and IBM Plex Mono are distributed through Fontsource under the SIL Open Font License 1.1. Their licence texts ship in `public/licenses/`, the static distribution and the offline edition. All screenshots show this application and the attributed MaleCNS data.
+| Question | Start here |
+| --- | --- |
+| What did each method learn? | [Study report](docs/CROSS-BRAIN.md) and [retrieval code](research/retrieve.py) |
+| What is mathematically guaranteed? | [Proofs and counterexamples](docs/STABILITY.md) |
+| Where do the 3D geometry and synaptic counts come from? | [Pilot methods](docs/METHODS.md) and [data attribution](NOTICE.md) |
+| How can I reuse or cite the case study? | [Product and results summary](docs/SUMMARY.md), [citation](CITATION.cff) and [terms](LICENSE) |
+| What changed in this version? | [Changelog](CHANGELOG.md) and [release notes](docs/RELEASE.md) |

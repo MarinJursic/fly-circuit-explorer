@@ -1,0 +1,68 @@
+{
+  "certificates": [
+    {
+      "delta": 0.01,
+      "pairwise": 688,
+      "pairwiseWrong": 594
+    },
+    {
+      "delta": 0.05,
+      "pairwise": 352,
+      "pairwiseWrong": 280
+    },
+    {
+      "delta": 0.1,
+      "pairwise": 192,
+      "pairwiseWrong": 144
+    },
+    {
+      "delta": 0.2,
+      "pairwise": 81,
+      "pairwiseWrong": 45
+    }
+  ],
+  "exactCases": [
+    {
+      "minimumContacts": 1,
+      "newType": "PFL1",
+      "removedBins": [
+        [
+          0,
+          1,
+          4
+        ]
+      ],
+      "id": "720575940623781268",
+      "published": "hDeltaC",
+      "initial": "hDeltaL"
+    },
+    {
+      "minimumContacts": 1,
+      "newType": "FB7E",
+      "removedBins": [
+        [
+          0,
+          2,
+          7
+        ]
+      ],
+      "id": "720575940625439690",
+      "published": "FB5Z",
+      "initial": "FB7L"
+    },
+    {
+      "minimumContacts": 1,
+      "newType": "FB4O",
+      "removedBins": [
+        [
+          0,
+          4,
+          4
+        ]
+      ],
+      "id": "720575940630892344",
+      "published": "hDeltaJ",
+      "initial": "FB7L"
+    }
+  ]
+}

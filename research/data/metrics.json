@@ -1,0 +1,2005 @@
+{
+  "models": {
+    "degree": {
+      "hits": 91,
+      "n": 843,
+      "macro": 0.10305879832286835,
+      "macro5": 0.3240885822960887,
+      "perType": {
+        "Delta7": {
+          "n": 33,
+          "hits": 0,
+          "top5": 0
+        },
+        "EL": {
+          "n": 15,
+          "hits": 0,
+          "top5": 0
+        },
+        "EPG": {
+          "n": 47,
+          "hits": 0,
+          "top5": 0
+        },
+        "EPGt": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "ER3m": {
+          "n": 16,
+          "hits": 0,
+          "top5": 0
+        },
+        "ER4d": {
+          "n": 24,
+          "hits": 0,
+          "top5": 0
+        },
+        "ER4m": {
+          "n": 11,
+          "hits": 6,
+          "top5": 8
+        },
+        "ER5": {
+          "n": 21,
+          "hits": 0,
+          "top5": 0
+        },
+        "ER6": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "ExR1": {
+          "n": 4,
+          "hits": 0,
+          "top5": 3
+        },
+        "ExR2": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "ExR5": {
+          "n": 4,
+          "hits": 0,
+          "top5": 1
+        },
+        "FB2A": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB4M": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB4O": {
+          "n": 8,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB4P_a": {
+          "n": 5,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB4Y": {
+          "n": 6,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB5A": {
+          "n": 4,
+          "hits": 0,
+          "top5": 2
+        },
+        "FB5B": {
+          "n": 5,
+          "hits": 1,
+          "top5": 4
+        },
+        "FB5X": {
+          "n": 5,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB5Z": {
+          "n": 5,
+          "hits": 0,
+          "top5": 4
+        },
+        "FB6S": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB6T": {
+          "n": 4,
+          "hits": 1,
+          "top5": 4
+        },
+        "FB7E": {
+          "n": 5,
+          "hits": 0,
+          "top5": 3
+        },
+        "FB7J": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB7L": {
+          "n": 5,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB8B": {
+          "n": 5,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB8C": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB8G": {
+          "n": 6,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB8I": {
+          "n": 6,
+          "hits": 3,
+          "top5": 6
+        },
+        "FC2A": {
+          "n": 16,
+          "hits": 3,
+          "top5": 7
+        },
+        "FC2B": {
+          "n": 28,
+          "hits": 2,
+          "top5": 27
+        },
+        "FC2C": {
+          "n": 34,
+          "hits": 3,
+          "top5": 34
+        },
+        "FR1": {
+          "n": 16,
+          "hits": 0,
+          "top5": 0
+        },
+        "FR2": {
+          "n": 10,
+          "hits": 3,
+          "top5": 10
+        },
+        "GLNO": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "IbSpsP": {
+          "n": 24,
+          "hits": 0,
+          "top5": 12
+        },
+        "LNO1": {
+          "n": 4,
+          "hits": 0,
+          "top5": 3
+        },
+        "PEG": {
+          "n": 20,
+          "hits": 3,
+          "top5": 14
+        },
+        "PEN_a(PEN1)": {
+          "n": 20,
+          "hits": 0,
+          "top5": 0
+        },
+        "PEN_b(PEN2)": {
+          "n": 22,
+          "hits": 3,
+          "top5": 6
+        },
+        "PFGs": {
+          "n": 23,
+          "hits": 0,
+          "top5": 0
+        },
+        "PFL1": {
+          "n": 14,
+          "hits": 0,
+          "top5": 0
+        },
+        "PFL2": {
+          "n": 12,
+          "hits": 0,
+          "top5": 0
+        },
+        "PFL3": {
+          "n": 24,
+          "hits": 0,
+          "top5": 0
+        },
+        "PFNa": {
+          "n": 53,
+          "hits": 38,
+          "top5": 53
+        },
+        "PFNd": {
+          "n": 37,
+          "hits": 1,
+          "top5": 10
+        },
+        "PFNv": {
+          "n": 21,
+          "hits": 0,
+          "top5": 9
+        },
+        "hDeltaA": {
+          "n": 10,
+          "hits": 1,
+          "top5": 2
+        },
+        "hDeltaB": {
+          "n": 18,
+          "hits": 9,
+          "top5": 16
+        },
+        "hDeltaC": {
+          "n": 20,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaD": {
+          "n": 8,
+          "hits": 0,
+          "top5": 3
+        },
+        "hDeltaE": {
+          "n": 8,
+          "hits": 2,
+          "top5": 6
+        },
+        "hDeltaF": {
+          "n": 8,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaG": {
+          "n": 8,
+          "hits": 1,
+          "top5": 6
+        },
+        "hDeltaH": {
+          "n": 8,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaI": {
+          "n": 19,
+          "hits": 2,
+          "top5": 10
+        },
+        "hDeltaJ": {
+          "n": 28,
+          "hits": 0,
+          "top5": 5
+        },
+        "hDeltaK": {
+          "n": 30,
+          "hits": 1,
+          "top5": 3
+        },
+        "hDeltaL": {
+          "n": 12,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaM": {
+          "n": 8,
+          "hits": 0,
+          "top5": 2
+        }
+      },
+      "heldFamilyMacro": 0.10566014867485454
+    },
+    "fixed": {
+      "hits": 115,
+      "n": 843,
+      "macro": 0.10653508178503175,
+      "macro5": 0.34050406742293965,
+      "perType": {
+        "Delta7": {
+          "n": 33,
+          "hits": 0,
+          "top5": 0
+        },
+        "EL": {
+          "n": 15,
+          "hits": 0,
+          "top5": 1
+        },
+        "EPG": {
+          "n": 47,
+          "hits": 0,
+          "top5": 1
+        },
+        "EPGt": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "ER3m": {
+          "n": 16,
+          "hits": 15,
+          "top5": 16
+        },
+        "ER4d": {
+          "n": 24,
+          "hits": 0,
+          "top5": 0
+        },
+        "ER4m": {
+          "n": 11,
+          "hits": 0,
+          "top5": 1
+        },
+        "ER5": {
+          "n": 21,
+          "hits": 0,
+          "top5": 2
+        },
+        "ER6": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "ExR1": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "ExR2": {
+          "n": 4,
+          "hits": 0,
+          "top5": 4
+        },
+        "ExR5": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB2A": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB4M": {
+          "n": 4,
+          "hits": 0,
+          "top5": 2
+        },
+        "FB4O": {
+          "n": 8,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB4P_a": {
+          "n": 5,
+          "hits": 0,
+          "top5": 4
+        },
+        "FB4Y": {
+          "n": 6,
+          "hits": 0,
+          "top5": 4
+        },
+        "FB5A": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB5B": {
+          "n": 5,
+          "hits": 0,
+          "top5": 1
+        },
+        "FB5X": {
+          "n": 5,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB5Z": {
+          "n": 5,
+          "hits": 2,
+          "top5": 2
+        },
+        "FB6S": {
+          "n": 4,
+          "hits": 3,
+          "top5": 4
+        },
+        "FB6T": {
+          "n": 4,
+          "hits": 1,
+          "top5": 2
+        },
+        "FB7E": {
+          "n": 5,
+          "hits": 0,
+          "top5": 2
+        },
+        "FB7J": {
+          "n": 4,
+          "hits": 0,
+          "top5": 3
+        },
+        "FB7L": {
+          "n": 5,
+          "hits": 0,
+          "top5": 2
+        },
+        "FB8B": {
+          "n": 5,
+          "hits": 1,
+          "top5": 4
+        },
+        "FB8C": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB8G": {
+          "n": 6,
+          "hits": 2,
+          "top5": 6
+        },
+        "FB8I": {
+          "n": 6,
+          "hits": 3,
+          "top5": 5
+        },
+        "FC2A": {
+          "n": 16,
+          "hits": 0,
+          "top5": 0
+        },
+        "FC2B": {
+          "n": 28,
+          "hits": 2,
+          "top5": 4
+        },
+        "FC2C": {
+          "n": 34,
+          "hits": 1,
+          "top5": 11
+        },
+        "FR1": {
+          "n": 16,
+          "hits": 0,
+          "top5": 6
+        },
+        "FR2": {
+          "n": 10,
+          "hits": 0,
+          "top5": 3
+        },
+        "GLNO": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "IbSpsP": {
+          "n": 24,
+          "hits": 4,
+          "top5": 12
+        },
+        "LNO1": {
+          "n": 4,
+          "hits": 0,
+          "top5": 1
+        },
+        "PEG": {
+          "n": 20,
+          "hits": 0,
+          "top5": 0
+        },
+        "PEN_a(PEN1)": {
+          "n": 20,
+          "hits": 0,
+          "top5": 0
+        },
+        "PEN_b(PEN2)": {
+          "n": 22,
+          "hits": 0,
+          "top5": 0
+        },
+        "PFGs": {
+          "n": 23,
+          "hits": 0,
+          "top5": 6
+        },
+        "PFL1": {
+          "n": 14,
+          "hits": 0,
+          "top5": 1
+        },
+        "PFL2": {
+          "n": 12,
+          "hits": 0,
+          "top5": 0
+        },
+        "PFL3": {
+          "n": 24,
+          "hits": 0,
+          "top5": 0
+        },
+        "PFNa": {
+          "n": 53,
+          "hits": 34,
+          "top5": 53
+        },
+        "PFNd": {
+          "n": 37,
+          "hits": 31,
+          "top5": 36
+        },
+        "PFNv": {
+          "n": 21,
+          "hits": 8,
+          "top5": 21
+        },
+        "hDeltaA": {
+          "n": 10,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaB": {
+          "n": 18,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaC": {
+          "n": 20,
+          "hits": 0,
+          "top5": 1
+        },
+        "hDeltaD": {
+          "n": 8,
+          "hits": 8,
+          "top5": 8
+        },
+        "hDeltaE": {
+          "n": 8,
+          "hits": 0,
+          "top5": 8
+        },
+        "hDeltaF": {
+          "n": 8,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaG": {
+          "n": 8,
+          "hits": 0,
+          "top5": 8
+        },
+        "hDeltaH": {
+          "n": 8,
+          "hits": 0,
+          "top5": 8
+        },
+        "hDeltaI": {
+          "n": 19,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaJ": {
+          "n": 28,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaK": {
+          "n": 30,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaL": {
+          "n": 12,
+          "hits": 0,
+          "top5": 12
+        },
+        "hDeltaM": {
+          "n": 8,
+          "hits": 0,
+          "top5": 0
+        }
+      },
+      "heldFamilyMacro": 0.09746821805645335
+    },
+    "learned": {
+      "hits": 102,
+      "n": 843,
+      "macro": 0.1035624368790159,
+      "macro5": 0.3378697949395545,
+      "perType": {
+        "Delta7": {
+          "n": 33,
+          "hits": 0,
+          "top5": 0
+        },
+        "EL": {
+          "n": 15,
+          "hits": 0,
+          "top5": 1
+        },
+        "EPG": {
+          "n": 47,
+          "hits": 0,
+          "top5": 2
+        },
+        "EPGt": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "ER3m": {
+          "n": 16,
+          "hits": 15,
+          "top5": 16
+        },
+        "ER4d": {
+          "n": 24,
+          "hits": 0,
+          "top5": 0
+        },
+        "ER4m": {
+          "n": 11,
+          "hits": 0,
+          "top5": 2
+        },
+        "ER5": {
+          "n": 21,
+          "hits": 1,
+          "top5": 15
+        },
+        "ER6": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "ExR1": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "ExR2": {
+          "n": 4,
+          "hits": 1,
+          "top5": 4
+        },
+        "ExR5": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB2A": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB4M": {
+          "n": 4,
+          "hits": 0,
+          "top5": 1
+        },
+        "FB4O": {
+          "n": 8,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB4P_a": {
+          "n": 5,
+          "hits": 0,
+          "top5": 1
+        },
+        "FB4Y": {
+          "n": 6,
+          "hits": 0,
+          "top5": 5
+        },
+        "FB5A": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB5B": {
+          "n": 5,
+          "hits": 0,
+          "top5": 1
+        },
+        "FB5X": {
+          "n": 5,
+          "hits": 0,
+          "top5": 1
+        },
+        "FB5Z": {
+          "n": 5,
+          "hits": 2,
+          "top5": 2
+        },
+        "FB6S": {
+          "n": 4,
+          "hits": 3,
+          "top5": 4
+        },
+        "FB6T": {
+          "n": 4,
+          "hits": 1,
+          "top5": 2
+        },
+        "FB7E": {
+          "n": 5,
+          "hits": 0,
+          "top5": 3
+        },
+        "FB7J": {
+          "n": 4,
+          "hits": 0,
+          "top5": 1
+        },
+        "FB7L": {
+          "n": 5,
+          "hits": 0,
+          "top5": 2
+        },
+        "FB8B": {
+          "n": 5,
+          "hits": 0,
+          "top5": 4
+        },
+        "FB8C": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "FB8G": {
+          "n": 6,
+          "hits": 3,
+          "top5": 6
+        },
+        "FB8I": {
+          "n": 6,
+          "hits": 3,
+          "top5": 5
+        },
+        "FC2A": {
+          "n": 16,
+          "hits": 0,
+          "top5": 0
+        },
+        "FC2B": {
+          "n": 28,
+          "hits": 1,
+          "top5": 6
+        },
+        "FC2C": {
+          "n": 34,
+          "hits": 0,
+          "top5": 19
+        },
+        "FR1": {
+          "n": 16,
+          "hits": 0,
+          "top5": 4
+        },
+        "FR2": {
+          "n": 10,
+          "hits": 0,
+          "top5": 3
+        },
+        "GLNO": {
+          "n": 4,
+          "hits": 0,
+          "top5": 0
+        },
+        "IbSpsP": {
+          "n": 24,
+          "hits": 4,
+          "top5": 11
+        },
+        "LNO1": {
+          "n": 4,
+          "hits": 0,
+          "top5": 1
+        },
+        "PEG": {
+          "n": 20,
+          "hits": 0,
+          "top5": 0
+        },
+        "PEN_a(PEN1)": {
+          "n": 20,
+          "hits": 0,
+          "top5": 0
+        },
+        "PEN_b(PEN2)": {
+          "n": 22,
+          "hits": 0,
+          "top5": 0
+        },
+        "PFGs": {
+          "n": 23,
+          "hits": 0,
+          "top5": 1
+        },
+        "PFL1": {
+          "n": 14,
+          "hits": 0,
+          "top5": 0
+        },
+        "PFL2": {
+          "n": 12,
+          "hits": 0,
+          "top5": 1
+        },
+        "PFL3": {
+          "n": 24,
+          "hits": 0,
+          "top5": 3
+        },
+        "PFNa": {
+          "n": 53,
+          "hits": 30,
+          "top5": 52
+        },
+        "PFNd": {
+          "n": 37,
+          "hits": 25,
+          "top5": 34
+        },
+        "PFNv": {
+          "n": 21,
+          "hits": 5,
+          "top5": 19
+        },
+        "hDeltaA": {
+          "n": 10,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaB": {
+          "n": 18,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaC": {
+          "n": 20,
+          "hits": 0,
+          "top5": 1
+        },
+        "hDeltaD": {
+          "n": 8,
+          "hits": 8,
+          "top5": 8
+        },
+        "hDeltaE": {
+          "n": 8,
+          "hits": 0,
+          "top5": 8
+        },
+        "hDeltaF": {
+          "n": 8,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaG": {
+          "n": 8,
+          "hits": 0,
+          "top5": 8
+        },
+        "hDeltaH": {
+          "n": 8,
+          "hits": 0,
+          "top5": 8
+        },
+        "hDeltaI": {
+          "n": 19,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaJ": {
+          "n": 28,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaK": {
+          "n": 30,
+          "hits": 0,
+          "top5": 0
+        },
+        "hDeltaL": {
+          "n": 12,
+          "hits": 0,
+          "top5": 12
+        },
+        "hDeltaM": {
+          "n": 8,
+          "hits": 0,
+          "top5": 0
+        }
+      },
+      "heldFamilyMacro": 0.09368131868131867
+    },
+    "nblast": {
+      "hits": 726,
+      "n": 843,
+      "macro": 0.8861493111215584,
+      "macro5": 0.9989754098360656,
+      "perType": {
+        "Delta7": {
+          "n": 33,
+          "hits": 33,
+          "top5": 33
+        },
+        "EL": {
+          "n": 15,
+          "hits": 15,
+          "top5": 15
+        },
+        "EPG": {
+          "n": 47,
+          "hits": 46,
+          "top5": 47
+        },
+        "EPGt": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "ER3m": {
+          "n": 16,
+          "hits": 16,
+          "top5": 16
+        },
+        "ER4d": {
+          "n": 24,
+          "hits": 24,
+          "top5": 24
+        },
+        "ER4m": {
+          "n": 11,
+          "hits": 11,
+          "top5": 11
+        },
+        "ER5": {
+          "n": 21,
+          "hits": 21,
+          "top5": 21
+        },
+        "ER6": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "ExR1": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "ExR2": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "ExR5": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB2A": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB4M": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB4O": {
+          "n": 8,
+          "hits": 6,
+          "top5": 8
+        },
+        "FB4P_a": {
+          "n": 5,
+          "hits": 4,
+          "top5": 5
+        },
+        "FB4Y": {
+          "n": 6,
+          "hits": 6,
+          "top5": 6
+        },
+        "FB5A": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB5B": {
+          "n": 5,
+          "hits": 5,
+          "top5": 5
+        },
+        "FB5X": {
+          "n": 5,
+          "hits": 4,
+          "top5": 5
+        },
+        "FB5Z": {
+          "n": 5,
+          "hits": 5,
+          "top5": 5
+        },
+        "FB6S": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB6T": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB7E": {
+          "n": 5,
+          "hits": 4,
+          "top5": 5
+        },
+        "FB7J": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB7L": {
+          "n": 5,
+          "hits": 5,
+          "top5": 5
+        },
+        "FB8B": {
+          "n": 5,
+          "hits": 3,
+          "top5": 5
+        },
+        "FB8C": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB8G": {
+          "n": 6,
+          "hits": 6,
+          "top5": 6
+        },
+        "FB8I": {
+          "n": 6,
+          "hits": 2,
+          "top5": 6
+        },
+        "FC2A": {
+          "n": 16,
+          "hits": 13,
+          "top5": 16
+        },
+        "FC2B": {
+          "n": 28,
+          "hits": 25,
+          "top5": 28
+        },
+        "FC2C": {
+          "n": 34,
+          "hits": 27,
+          "top5": 34
+        },
+        "FR1": {
+          "n": 16,
+          "hits": 9,
+          "top5": 15
+        },
+        "FR2": {
+          "n": 10,
+          "hits": 10,
+          "top5": 10
+        },
+        "GLNO": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "IbSpsP": {
+          "n": 24,
+          "hits": 24,
+          "top5": 24
+        },
+        "LNO1": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "PEG": {
+          "n": 20,
+          "hits": 20,
+          "top5": 20
+        },
+        "PEN_a(PEN1)": {
+          "n": 20,
+          "hits": 13,
+          "top5": 20
+        },
+        "PEN_b(PEN2)": {
+          "n": 22,
+          "hits": 22,
+          "top5": 22
+        },
+        "PFGs": {
+          "n": 23,
+          "hits": 19,
+          "top5": 23
+        },
+        "PFL1": {
+          "n": 14,
+          "hits": 14,
+          "top5": 14
+        },
+        "PFL2": {
+          "n": 12,
+          "hits": 12,
+          "top5": 12
+        },
+        "PFL3": {
+          "n": 24,
+          "hits": 24,
+          "top5": 24
+        },
+        "PFNa": {
+          "n": 53,
+          "hits": 23,
+          "top5": 53
+        },
+        "PFNd": {
+          "n": 37,
+          "hits": 33,
+          "top5": 37
+        },
+        "PFNv": {
+          "n": 21,
+          "hits": 18,
+          "top5": 21
+        },
+        "hDeltaA": {
+          "n": 10,
+          "hits": 10,
+          "top5": 10
+        },
+        "hDeltaB": {
+          "n": 18,
+          "hits": 18,
+          "top5": 18
+        },
+        "hDeltaC": {
+          "n": 20,
+          "hits": 17,
+          "top5": 20
+        },
+        "hDeltaD": {
+          "n": 8,
+          "hits": 8,
+          "top5": 8
+        },
+        "hDeltaE": {
+          "n": 8,
+          "hits": 5,
+          "top5": 8
+        },
+        "hDeltaF": {
+          "n": 8,
+          "hits": 4,
+          "top5": 8
+        },
+        "hDeltaG": {
+          "n": 8,
+          "hits": 5,
+          "top5": 8
+        },
+        "hDeltaH": {
+          "n": 8,
+          "hits": 7,
+          "top5": 8
+        },
+        "hDeltaI": {
+          "n": 19,
+          "hits": 7,
+          "top5": 19
+        },
+        "hDeltaJ": {
+          "n": 28,
+          "hits": 19,
+          "top5": 28
+        },
+        "hDeltaK": {
+          "n": 30,
+          "hits": 30,
+          "top5": 30
+        },
+        "hDeltaL": {
+          "n": 12,
+          "hits": 12,
+          "top5": 12
+        },
+        "hDeltaM": {
+          "n": 8,
+          "hits": 6,
+          "top5": 8
+        }
+      },
+      "heldFamilyMacro": 0.8835151953758091
+    },
+    "shapeDegree": {
+      "hits": 343,
+      "n": 843,
+      "macro": 0.3999499235219676,
+      "macro5": 0.945904436840463,
+      "perType": {
+        "Delta7": {
+          "n": 33,
+          "hits": 0,
+          "top5": 33
+        },
+        "EL": {
+          "n": 15,
+          "hits": 0,
+          "top5": 14
+        },
+        "EPG": {
+          "n": 47,
+          "hits": 1,
+          "top5": 31
+        },
+        "EPGt": {
+          "n": 4,
+          "hits": 0,
+          "top5": 4
+        },
+        "ER3m": {
+          "n": 16,
+          "hits": 16,
+          "top5": 16
+        },
+        "ER4d": {
+          "n": 24,
+          "hits": 0,
+          "top5": 24
+        },
+        "ER4m": {
+          "n": 11,
+          "hits": 9,
+          "top5": 11
+        },
+        "ER5": {
+          "n": 21,
+          "hits": 13,
+          "top5": 21
+        },
+        "ER6": {
+          "n": 4,
+          "hits": 1,
+          "top5": 4
+        },
+        "ExR1": {
+          "n": 4,
+          "hits": 0,
+          "top5": 4
+        },
+        "ExR2": {
+          "n": 4,
+          "hits": 0,
+          "top5": 4
+        },
+        "ExR5": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB2A": {
+          "n": 4,
+          "hits": 0,
+          "top5": 4
+        },
+        "FB4M": {
+          "n": 4,
+          "hits": 0,
+          "top5": 3
+        },
+        "FB4O": {
+          "n": 8,
+          "hits": 0,
+          "top5": 7
+        },
+        "FB4P_a": {
+          "n": 5,
+          "hits": 0,
+          "top5": 4
+        },
+        "FB4Y": {
+          "n": 6,
+          "hits": 0,
+          "top5": 6
+        },
+        "FB5A": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB5B": {
+          "n": 5,
+          "hits": 5,
+          "top5": 5
+        },
+        "FB5X": {
+          "n": 5,
+          "hits": 0,
+          "top5": 5
+        },
+        "FB5Z": {
+          "n": 5,
+          "hits": 1,
+          "top5": 5
+        },
+        "FB6S": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB6T": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB7E": {
+          "n": 5,
+          "hits": 4,
+          "top5": 5
+        },
+        "FB7J": {
+          "n": 4,
+          "hits": 0,
+          "top5": 4
+        },
+        "FB7L": {
+          "n": 5,
+          "hits": 0,
+          "top5": 2
+        },
+        "FB8B": {
+          "n": 5,
+          "hits": 3,
+          "top5": 5
+        },
+        "FB8C": {
+          "n": 4,
+          "hits": 3,
+          "top5": 4
+        },
+        "FB8G": {
+          "n": 6,
+          "hits": 0,
+          "top5": 6
+        },
+        "FB8I": {
+          "n": 6,
+          "hits": 6,
+          "top5": 6
+        },
+        "FC2A": {
+          "n": 16,
+          "hits": 2,
+          "top5": 15
+        },
+        "FC2B": {
+          "n": 28,
+          "hits": 8,
+          "top5": 28
+        },
+        "FC2C": {
+          "n": 34,
+          "hits": 26,
+          "top5": 34
+        },
+        "FR1": {
+          "n": 16,
+          "hits": 0,
+          "top5": 12
+        },
+        "FR2": {
+          "n": 10,
+          "hits": 10,
+          "top5": 10
+        },
+        "GLNO": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "IbSpsP": {
+          "n": 24,
+          "hits": 24,
+          "top5": 24
+        },
+        "LNO1": {
+          "n": 4,
+          "hits": 3,
+          "top5": 4
+        },
+        "PEG": {
+          "n": 20,
+          "hits": 11,
+          "top5": 20
+        },
+        "PEN_a(PEN1)": {
+          "n": 20,
+          "hits": 2,
+          "top5": 16
+        },
+        "PEN_b(PEN2)": {
+          "n": 22,
+          "hits": 4,
+          "top5": 21
+        },
+        "PFGs": {
+          "n": 23,
+          "hits": 0,
+          "top5": 13
+        },
+        "PFL1": {
+          "n": 14,
+          "hits": 8,
+          "top5": 14
+        },
+        "PFL2": {
+          "n": 12,
+          "hits": 0,
+          "top5": 11
+        },
+        "PFL3": {
+          "n": 24,
+          "hits": 6,
+          "top5": 21
+        },
+        "PFNa": {
+          "n": 53,
+          "hits": 49,
+          "top5": 53
+        },
+        "PFNd": {
+          "n": 37,
+          "hits": 9,
+          "top5": 37
+        },
+        "PFNv": {
+          "n": 21,
+          "hits": 5,
+          "top5": 21
+        },
+        "hDeltaA": {
+          "n": 10,
+          "hits": 4,
+          "top5": 10
+        },
+        "hDeltaB": {
+          "n": 18,
+          "hits": 17,
+          "top5": 18
+        },
+        "hDeltaC": {
+          "n": 20,
+          "hits": 3,
+          "top5": 18
+        },
+        "hDeltaD": {
+          "n": 8,
+          "hits": 4,
+          "top5": 8
+        },
+        "hDeltaE": {
+          "n": 8,
+          "hits": 7,
+          "top5": 8
+        },
+        "hDeltaF": {
+          "n": 8,
+          "hits": 0,
+          "top5": 6
+        },
+        "hDeltaG": {
+          "n": 8,
+          "hits": 0,
+          "top5": 8
+        },
+        "hDeltaH": {
+          "n": 8,
+          "hits": 0,
+          "top5": 8
+        },
+        "hDeltaI": {
+          "n": 19,
+          "hits": 14,
+          "top5": 19
+        },
+        "hDeltaJ": {
+          "n": 28,
+          "hits": 27,
+          "top5": 28
+        },
+        "hDeltaK": {
+          "n": 30,
+          "hits": 16,
+          "top5": 30
+        },
+        "hDeltaL": {
+          "n": 12,
+          "hits": 0,
+          "top5": 10
+        },
+        "hDeltaM": {
+          "n": 8,
+          "hits": 2,
+          "top5": 8
+        }
+      },
+      "heldFamilyMacro": 0.387516160310278
+    },
+    "primary": {
+      "hits": 330,
+      "n": 843,
+      "macro": 0.4248591707803393,
+      "macro5": 0.8979386240381715,
+      "perType": {
+        "Delta7": {
+          "n": 33,
+          "hits": 0,
+          "top5": 24
+        },
+        "EL": {
+          "n": 15,
+          "hits": 1,
+          "top5": 11
+        },
+        "EPG": {
+          "n": 47,
+          "hits": 0,
+          "top5": 12
+        },
+        "EPGt": {
+          "n": 4,
+          "hits": 0,
+          "top5": 4
+        },
+        "ER3m": {
+          "n": 16,
+          "hits": 16,
+          "top5": 16
+        },
+        "ER4d": {
+          "n": 24,
+          "hits": 0,
+          "top5": 21
+        },
+        "ER4m": {
+          "n": 11,
+          "hits": 10,
+          "top5": 11
+        },
+        "ER5": {
+          "n": 21,
+          "hits": 16,
+          "top5": 21
+        },
+        "ER6": {
+          "n": 4,
+          "hits": 1,
+          "top5": 4
+        },
+        "ExR1": {
+          "n": 4,
+          "hits": 1,
+          "top5": 3
+        },
+        "ExR2": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "ExR5": {
+          "n": 4,
+          "hits": 3,
+          "top5": 4
+        },
+        "FB2A": {
+          "n": 4,
+          "hits": 0,
+          "top5": 4
+        },
+        "FB4M": {
+          "n": 4,
+          "hits": 1,
+          "top5": 4
+        },
+        "FB4O": {
+          "n": 8,
+          "hits": 0,
+          "top5": 2
+        },
+        "FB4P_a": {
+          "n": 5,
+          "hits": 2,
+          "top5": 5
+        },
+        "FB4Y": {
+          "n": 6,
+          "hits": 2,
+          "top5": 6
+        },
+        "FB5A": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB5B": {
+          "n": 5,
+          "hits": 1,
+          "top5": 5
+        },
+        "FB5X": {
+          "n": 5,
+          "hits": 0,
+          "top5": 3
+        },
+        "FB5Z": {
+          "n": 5,
+          "hits": 2,
+          "top5": 5
+        },
+        "FB6S": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB6T": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "FB7E": {
+          "n": 5,
+          "hits": 4,
+          "top5": 5
+        },
+        "FB7J": {
+          "n": 4,
+          "hits": 1,
+          "top5": 4
+        },
+        "FB7L": {
+          "n": 5,
+          "hits": 0,
+          "top5": 4
+        },
+        "FB8B": {
+          "n": 5,
+          "hits": 5,
+          "top5": 5
+        },
+        "FB8C": {
+          "n": 4,
+          "hits": 3,
+          "top5": 4
+        },
+        "FB8G": {
+          "n": 6,
+          "hits": 0,
+          "top5": 6
+        },
+        "FB8I": {
+          "n": 6,
+          "hits": 5,
+          "top5": 6
+        },
+        "FC2A": {
+          "n": 16,
+          "hits": 3,
+          "top5": 15
+        },
+        "FC2B": {
+          "n": 28,
+          "hits": 13,
+          "top5": 28
+        },
+        "FC2C": {
+          "n": 34,
+          "hits": 20,
+          "top5": 34
+        },
+        "FR1": {
+          "n": 16,
+          "hits": 1,
+          "top5": 9
+        },
+        "FR2": {
+          "n": 10,
+          "hits": 10,
+          "top5": 10
+        },
+        "GLNO": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "IbSpsP": {
+          "n": 24,
+          "hits": 23,
+          "top5": 24
+        },
+        "LNO1": {
+          "n": 4,
+          "hits": 4,
+          "top5": 4
+        },
+        "PEG": {
+          "n": 20,
+          "hits": 3,
+          "top5": 20
+        },
+        "PEN_a(PEN1)": {
+          "n": 20,
+          "hits": 0,
+          "top5": 8
+        },
+        "PEN_b(PEN2)": {
+          "n": 22,
+          "hits": 3,
+          "top5": 20
+        },
+        "PFGs": {
+          "n": 23,
+          "hits": 2,
+          "top5": 13
+        },
+        "PFL1": {
+          "n": 14,
+          "hits": 7,
+          "top5": 14
+        },
+        "PFL2": {
+          "n": 12,
+          "hits": 1,
+          "top5": 9
+        },
+        "PFL3": {
+          "n": 24,
+          "hits": 6,
+          "top5": 15
+        },
+        "PFNa": {
+          "n": 53,
+          "hits": 53,
+          "top5": 53
+        },
+        "PFNd": {
+          "n": 37,
+          "hits": 21,
+          "top5": 37
+        },
+        "PFNv": {
+          "n": 21,
+          "hits": 10,
+          "top5": 21
+        },
+        "hDeltaA": {
+          "n": 10,
+          "hits": 0,
+          "top5": 10
+        },
+        "hDeltaB": {
+          "n": 18,
+          "hits": 18,
+          "top5": 18
+        },
+        "hDeltaC": {
+          "n": 20,
+          "hits": 2,
+          "top5": 13
+        },
+        "hDeltaD": {
+          "n": 8,
+          "hits": 8,
+          "top5": 8
+        },
+        "hDeltaE": {
+          "n": 8,
+          "hits": 6,
+          "top5": 8
+        },
+        "hDeltaF": {
+          "n": 8,
+          "hits": 0,
+          "top5": 6
+        },
+        "hDeltaG": {
+          "n": 8,
+          "hits": 0,
+          "top5": 8
+        },
+        "hDeltaH": {
+          "n": 8,
+          "hits": 0,
+          "top5": 8
+        },
+        "hDeltaI": {
+          "n": 19,
+          "hits": 8,
+          "top5": 17
+        },
+        "hDeltaJ": {
+          "n": 28,
+          "hits": 2,
+          "top5": 27
+        },
+        "hDeltaK": {
+          "n": 30,
+          "hits": 7,
+          "top5": 27
+        },
+        "hDeltaL": {
+          "n": 12,
+          "hits": 0,
+          "top5": 12
+        },
+        "hDeltaM": {
+          "n": 8,
+          "hits": 5,
+          "top5": 7
+        }
+      },
+      "heldFamilyMacro": 0.4136978537234292
+    }
+  },
+  "methodNames": {
+    "degree": "Counts and strengths",
+    "fixed": "Equal-weight transport",
+    "learned": "Learned transport",
+    "nblast": "NBLAST morphology",
+    "shapeDegree": "NBLAST + counts",
+    "primary": "NBLAST + counts + transport"
+  },
+  "primaryComparison": {
+    "gained": 77,
+    "lost": 90,
+    "macroDelta": 0.02490924725837168,
+    "typeResampling95": [
+      -0.04520475161715417,
+      0.09253572473814652
+    ]
+  },
+  "againstMorphology": {
+    "primary": {
+      "gained": 51,
+      "lost": 447,
+      "macroDelta": -0.461290140341219,
+      "typeResampling95": [
+        -0.5664385252195785,
+        -0.35469333215394677
+      ]
+    },
+    "shapeDegree": {
+      "gained": 63,
+      "lost": 446,
+      "macroDelta": -0.4861993875995907,
+      "typeResampling95": [
+        -0.5967330710462938,
+        -0.36944920440619583
+      ]
+    }
+  },
+  "gallery": 852,
+  "development": 891,
+  "test": 843,
+  "types": 61,
+  "weights": [
+    0.2517184798725837,
+    0.26147490303964654,
+    0.34328769453034425,
+    0.1435189225574256
+  ],
+  "calibrationFamilies": [
+    "Delta",
+    "FR",
+    "FB",
+    "PEG",
+    "FC",
+    "PFGs"
+  ],
+  "fittingQueries": 598,
+  "heldFamilyTest": 269,
+  "threshold": 0.0058227759892764755,
+  "accepted": 240,
+  "acceptedCorrect": 54,
+  "risk": [
+    {
+      "threshold": 7.522365309788753e-06,
+      "accepted": 843,
+      "correct": 102
+    },
+    {
+      "threshold": 0.002365261820595453,
+      "accepted": 456,
+      "correct": 72
+    },
+    {
+      "threshold": 0.0058227759892764755,
+      "accepted": 240,
+      "correct": 54
+    },
+    {
+      "threshold": 0.012529881279310578,
+      "accepted": 79,
+      "correct": 18
+    },
+    {
+      "threshold": 0.018745679099890705,
+      "accepted": 23,
+      "correct": 9
+    }
+  ],
+  "stability": [
+    {
+      "delta": 0.01,
+      "uniform": 20,
+      "certified": 360,
+      "certifiedWrong": 293,
+      "changed": 33
+    },
+    {
+      "delta": 0.05,
+      "uniform": 0,
+      "certified": 62,
+      "certifiedWrong": 42,
+      "changed": 169
+    },
+    {
+      "delta": 0.1,
+      "uniform": 0,
+      "certified": 16,
+      "certifiedWrong": 13,
+      "changed": 276
+    },
+    {
+      "delta": 0.2,
+      "uniform": 0,
+      "certified": 11,
+      "certifiedWrong": 10,
+      "changed": 460
+    }
+  ]
+}

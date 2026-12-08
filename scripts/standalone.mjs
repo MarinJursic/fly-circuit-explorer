@@ -28,7 +28,7 @@ html = html.replaceAll(
   "data:image/svg+xml;base64," + mark.toString("base64"),
 );
 const data = {};
-for (const name of ["circuit", "results", "sources"])
+for (const name of ["circuit", "results", "sources", "transfer", "diagnostics"])
   data[name] = JSON.parse(
     await fs.readFile("public/data/" + name + ".json", "utf8"),
   );

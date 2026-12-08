@@ -99,8 +99,7 @@ p {
   border-bottom: 1px solid var(--soft-line);
   background: #161819;
 }
-.topinner,
-main {
+.wrap {
   max-width: 1600px;
   margin: auto;
   padding-inline: clamp(20px, 3.8vw, 64px);
@@ -873,8 +872,7 @@ dialog thead th {
   }
 }
 @media (max-width: 1050px) {
-  .topinner,
-  main {
+  .wrap {
     padding-inline: 24px;
   }
   .topinner {
@@ -909,8 +907,7 @@ dialog thead th {
   }
 }
 @media (max-width: 760px) {
-  .topinner,
-  main {
+  .wrap {
     padding-inline: 16px;
   }
   .topinner {
@@ -1198,4 +1195,71 @@ dialog thead th {
 .crumb b,
 .slash {
   color: #93998f;
+}
+.study-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.study-nav button,
+details summary {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.study-nav button {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.study-nav button[aria-pressed="true"] {
+  border-color: #5e625a;
+  background: #282c29;
+  color: var(--ink);
+}
+.study-nav button:hover,
+details summary:hover {
+  color: var(--ink);
+  background: #272a28;
+}
+#study-page .study-kicker,
+.query-label {
+  display: block;
+  font: 11px/1.5 var(--mono);
+  color: var(--accent);
+  margin: 16px 0 7px;
+}
+#study-page details {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+#study-page summary {
+  cursor: pointer;
+  padding-left: 0;
+  color: var(--ink);
+}
+.query-select {
+  width: 100%;
+  min-height: 40px;
+  appearance: auto;
+  padding: 6px;
+}
+#match-data table {
+  table-layout: auto;
+}
+@media (max-width: 500px) {
+  .study-nav button {
+    min-height: 44px;
+  }
+  .filter-label {
+    flex-wrap: wrap;
+  }
+  #study-page table {
+    font-size: 11px;
+  }
+  #study-page td {
+    font-size: 11px;
+  }
 }

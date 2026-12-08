@@ -1,0 +1,79 @@
+{
+  "kernel": {
+    "gamma": 0.25,
+    "penalty": 0.01,
+    "grid": [
+      {
+        "gamma": 0.25,
+        "penalty": 0.01,
+        "devMacro": 0.7368728844885747
+      },
+      {
+        "gamma": 0.25,
+        "penalty": 0.1,
+        "devMacro": 0.6563885898567702
+      },
+      {
+        "gamma": 0.25,
+        "penalty": 1.0,
+        "devMacro": 0.5309561486673241
+      },
+      {
+        "gamma": 1.0,
+        "penalty": 0.01,
+        "devMacro": 0.7069048258007686
+      },
+      {
+        "gamma": 1.0,
+        "penalty": 0.1,
+        "devMacro": 0.665279002630252
+      },
+      {
+        "gamma": 1.0,
+        "penalty": 1.0,
+        "devMacro": 0.5723660944195554
+      },
+      {
+        "gamma": 4.0,
+        "penalty": 0.01,
+        "devMacro": 0.5689419824315697
+      },
+      {
+        "gamma": 4.0,
+        "penalty": 0.1,
+        "devMacro": 0.556179024685691
+      },
+      {
+        "gamma": 4.0,
+        "penalty": 1.0,
+        "devMacro": 0.5221748033424972
+      }
+    ],
+    "macro": 0.1742286981278187,
+    "hits": 140,
+    "n": 843,
+    "macro5": 0.47099922633617014
+  },
+  "openSet": {
+    "known": 574,
+    "unknown": 69,
+    "galleryTypes": 35,
+    "threshold": 0.5232249391831872,
+    "rocAuc": 0.424556885320406,
+    "unknownRejected": 49,
+    "knownAccepted": 120,
+    "knownCorrectAccepted": 77,
+    "calibrationUnknownFamilies": [
+      "Delta",
+      "FB",
+      "FC"
+    ],
+    "testUnknownFamilies": [
+      "FR",
+      "PEG",
+      "PFGs"
+    ],
+    "gamma": 0.25,
+    "penalty": 0.01
+  }
+}

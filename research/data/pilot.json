@@ -1,0 +1,32 @@
+{
+  "shape": {
+    "hits": 83,
+    "n": 106,
+    "macro": 0.727020202020202
+  },
+  "partner IDs only": {
+    "hits": 105,
+    "n": 106,
+    "macro": 0.9886363636363636
+  },
+  "combined": {
+    "hits": 106,
+    "n": 106,
+    "macro": 1.0
+  },
+  "ranked weights only": {
+    "hits": 96,
+    "n": 106,
+    "macro": 0.8806818181818181
+  },
+  "shape + ranked weights": {
+    "hits": 94,
+    "n": 106,
+    "macro": 0.8579545454545454
+  },
+  "counts + total strength only": {
+    "hits": 100,
+    "n": 106,
+    "macro": 0.9295454545454546
+  }
+}

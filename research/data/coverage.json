@@ -1,0 +1,117 @@
+{
+  "specimens": {
+    "male": {
+      "cxRows": 2950,
+      "afterAnnotationFilters": 2950,
+      "sharedNamesFourPlus": 965,
+      "twoDirections": 938,
+      "afterGeometryCoverage": 938,
+      "final": 891
+    },
+    "hemi": {
+      "cxRows": 2826,
+      "afterAnnotationFilters": 2825,
+      "sharedNamesFourPlus": 932,
+      "twoDirections": 903,
+      "afterGeometryCoverage": 903,
+      "final": 852
+    },
+    "fly": {
+      "cxRows": 2869,
+      "afterAnnotationFilters": 1492,
+      "sharedNamesFourPlus": 955,
+      "twoDirections": 861,
+      "afterGeometryCoverage": 861,
+      "final": 843
+    }
+  },
+  "types": [
+    "Delta7",
+    "EL",
+    "EPG",
+    "EPGt",
+    "ER3m",
+    "ER4d",
+    "ER4m",
+    "ER5",
+    "ER6",
+    "ExR1",
+    "ExR2",
+    "ExR5",
+    "FB2A",
+    "FB4M",
+    "FB4O",
+    "FB4P_a",
+    "FB4Y",
+    "FB5A",
+    "FB5B",
+    "FB5X",
+    "FB5Z",
+    "FB6S",
+    "FB6T",
+    "FB7E",
+    "FB7J",
+    "FB7L",
+    "FB8B",
+    "FB8C",
+    "FB8G",
+    "FB8I",
+    "FC2A",
+    "FC2B",
+    "FC2C",
+    "FR1",
+    "FR2",
+    "GLNO",
+    "IbSpsP",
+    "LNO1",
+    "PEG",
+    "PEN_a(PEN1)",
+    "PEN_b(PEN2)",
+    "PFGs",
+    "PFL1",
+    "PFL2",
+    "PFL3",
+    "PFNa",
+    "PFNd",
+    "PFNv",
+    "hDeltaA",
+    "hDeltaB",
+    "hDeltaC",
+    "hDeltaD",
+    "hDeltaE",
+    "hDeltaF",
+    "hDeltaG",
+    "hDeltaH",
+    "hDeltaI",
+    "hDeltaJ",
+    "hDeltaK",
+    "hDeltaL",
+    "hDeltaM"
+  ],
+  "sources": {
+    "fafb-v2.1.0.tsv": [
+      "https://raw.githubusercontent.com/flyconnectome/flywire_annotations/ebd66db2596fcc39c6950fb54ea3efa00f7fe8a0/supplemental_files/Supplemental_file1_neuron_annotations.tsv",
+      "30be6c73975a70c56d930e27911f36455d3886e15abf383b78edd2a5d679e0b6"
+    ],
+    "hemibrain-v2.1.0.csv": [
+      "https://raw.githubusercontent.com/flyconnectome/flywire_annotations/ebd66db2596fcc39c6950fb54ea3efa00f7fe8a0/supplemental_files/Supplemental_file5_hemibrain_meta.csv",
+      "cf1c6d1821cf9179584e2ba89a614bd1b184234e547b660d378c964ed46fd9e1"
+    ],
+    "hemi.tar.gz": [
+      "https://storage.googleapis.com/hemibrain/v1.2/exported-traced-adjacencies-v1.2.tar.gz",
+      "07d8946eb0c4e3a5cb23d5769c9817847494f9fcadbc0ca239eed7bbd5555cf7"
+    ],
+    "flywire-edges.feather": [
+      "https://zenodo.org/records/10676866/files/proofread_connections_783.feather?download=1",
+      "f48f972d262323a102aed49af1396b8a"
+    ],
+    "nblast.feather": [
+      "https://zenodo.org/records/10877326/files/nblast_flywire_hemibrain_min_comp.feather?download=1",
+      "3ca6d79615e1cd30b37f32a8ae845f32"
+    ],
+    "nblast-mirror.feather": [
+      "https://zenodo.org/records/10877326/files/nblast_flywire_mirrored_hemibrain_min_comp.feather?download=1",
+      "a0e2089764911fc5fd2d2d14c6aaa6a0"
+    ]
+  }
+}

@@ -112,10 +112,11 @@ test("rendered accuracy, all folded scores, false match and modal focus", async 
   await enter(page);
   const percent = (x) => (x * 100).toFixed(1) + "%";
   await expect(page.locator("#comparison strong")).toHaveText([
-    percent(r.shape.macro),
-    percent(r.combined.macro),
+    percent(read("transfer").models.nblast.macro),
+    percent(read("transfer").models.primary.macro),
   ]);
   await page.locator(".exp-open").click();
+  await page.getByRole("button", { name: "MaleCNS pilot" }).click();
   for (const f of r.folds) {
     await page.selectOption("#fold", f.group);
     await expect(page.locator(".dialog-metrics strong")).toHaveText([
@@ -194,4 +195,38 @@ test("standalone opens offline with inline fonts, data and evidence", async ({
     page.getByRole("link", { name: "Source checksums" }),
   ).toHaveAttribute("href", /^blob:/);
   expect(errors).toEqual([]);
+});
+
+test("cross-brain evidence, precise root IDs, uncertainty and keyboard access", async ({
+  page,
+}) => {
+  await enter(page);
+  const study = read("transfer"),
+    diagnostics = read("diagnostics");
+  await page.locator(".exp-open").click();
+  await expect(page.locator("#study-page")).toContainText(
+    study.test + " queries",
+  );
+  await page.getByRole("button", { name: "Inspect a match" }).click();
+  const first = Object.fromEntries(
+    study.columns.map((k, i) => [k, study.queries[0][i]]),
+  );
+  await expect(page.locator("#match-query")).toHaveValue(first.id);
+  await expect(page.locator("#match-data")).toContainText(first.alt);
+  await page.selectOption("#match-filter", "all");
+  await expect(page.locator("#match-query option")).toHaveCount(study.test);
+  await page.locator("#match-query").selectOption(study.queries.at(-1)[0]);
+  await page.getByRole("button", { name: "Stability", exact: true }).click();
+  await expect(page.locator("#study-page")).toContainText(
+    String(diagnostics.certificates.certificates[1].pairwiseWrong),
+  );
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".exp-open")).toBeFocused();
 });

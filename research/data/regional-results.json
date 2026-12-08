@@ -1,0 +1,57 @@
+{
+  "models": {
+    "direct": {
+      "hits": 362,
+      "n": 843,
+      "macro": 0.3816740093713383,
+      "macro5": 0.6914248138887261
+    },
+    "partner": {
+      "hits": 362,
+      "n": 843,
+      "macro": 0.4051107853466189,
+      "macro5": 0.7428057174498734
+    },
+    "bothRegions": {
+      "hits": 402,
+      "n": 843,
+      "macro": 0.4460438008992596,
+      "macro5": 0.8027432498049392
+    },
+    "shapeRegions": {
+      "hits": 601,
+      "n": 843,
+      "macro": 0.725084554979857,
+      "macro5": 0.9765636261632237
+    }
+  },
+  "regionalDeletion": {
+    "defined": 435,
+    "emptyDirection": 408,
+    "changed": 348,
+    "certified": 0,
+    "correctAfter": 11,
+    "correctBefore": 74,
+    "removedRegions": {
+      "EB": 193,
+      "FB": 437,
+      "PB": 68,
+      "NO": 84,
+      "LAL": 41,
+      "GA": 8,
+      "CRE": 8,
+      "SMP": 4
+    }
+  },
+  "regions": [
+    "EB",
+    "FB",
+    "PB",
+    "NO",
+    "LAL",
+    "GA",
+    "CRE",
+    "SMP",
+    "other"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "queries": 843,
+  "references": 852,
+  "pairs": 718236,
+  "exactAfterFilter": 64723,
+  "identicalWinners": 843,
+  "bruteSeconds": 0.00667462499999999,
+  "filteredSeconds": 0.006927790999999961
+}
