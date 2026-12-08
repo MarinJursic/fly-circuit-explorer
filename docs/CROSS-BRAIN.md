@@ -4,7 +4,7 @@ The original compass-circuit pilot classified all 106 MaleCNS neurons when the r
 
 ## Locked evaluation
 
-The [timestamped protocol](https://github.com/MarinJursic/neural-circuit-atlas/commit/28ed8bae0a1e0672cef1373fdb922247bebb3ffe) preceded scoring. A feasibility screen found 74 exact-name candidate types before quality filters. The evaluated subset has 61 types with at least four eligible examples in each specimen. The tissues share a central-complex annotation. The movies and browser skeletons are seven MaleCNS compass neurons. The larger comparative cohort is used for analysis.
+The [timestamped protocol](https://github.com/MarinJursic/fly-circuit-explorer/commit/28ed8bae0a1e0672cef1373fdb922247bebb3ffe) preceded scoring. A feasibility screen found 74 exact-name candidate types before quality filters. The evaluated subset has 61 types with at least four eligible examples in each specimen. The tissues share a central-complex annotation. The movies and browser skeletons are seven MaleCNS compass neurons. The larger comparative cohort is used for analysis.
 
 | Selection | MaleCNS development | Hemibrain gallery | FlyWire test |
 | --- | ---: | ---: | ---: |

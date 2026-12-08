@@ -1,10 +1,10 @@
-# Neural Circuit Atlas
+# Fly Circuit Explorer
 
-Explore the fruit fly’s compass circuit in 3D, follow a directed synaptic connection, and inspect how a neuron from another fly was matched to its published type.
+Explore a fruit fly’s compass circuit in 3D and match neurons across flies.
 
 **Cross-brain result.** Full-skeleton NBLAST reached **88.6% macro top-1** on 843 FlyWire neurons across 61 types. Combining morphology, connection counts and learned wiring distances reached **42.5%**. The original, easier within-fly pilot had reached 100% with shared partner identities.
 
-[Download the offline atlas](https://github.com/MarinJursic/neural-circuit-atlas/releases/latest/download/Neural-Circuit-Atlas.html) · [Study and limitations](docs/CROSS-BRAIN.md) · [Mathematical derivation](docs/STABILITY.md) · [Per-query results](research/data/predictions.csv)
+[Download the offline atlas](https://github.com/MarinJursic/fly-circuit-explorer/releases/latest/download/Neural-Circuit-Atlas.html) · [Study and limitations](docs/CROSS-BRAIN.md) · [Mathematical derivation](docs/STABILITY.md) · [Per-query results](research/data/predictions.csv)
 
 ![The compass-circuit explorer with a selected reconstructed EPG neuron, directed partners and measured cross-brain retrieval scores](docs/screens/Desktop.png)
 

@@ -6,4 +6,4 @@ Added a protocol-locked, three-specimen retrieval benchmark, anonymous optimal-t
 
 ## 1.0.0 · 8 December 2026
 
-Initial compass-circuit explorer, directed connection inspection, synchronized keyboard-accessible neuron list and four-lineage MaleCNS retrieval pilot. The original source revision is [eefce68](https://github.com/MarinJursic/neural-circuit-atlas/commit/eefce6881aaccd51a2434462e892039310e6ed60).
+Initial compass-circuit explorer, directed connection inspection, synchronized keyboard-accessible neuron list and four-lineage MaleCNS retrieval pilot. The original source revision is [eefce68](https://github.com/MarinJursic/fly-circuit-explorer/commit/eefce6881aaccd51a2434462e892039310e6ed60).
