@@ -11,7 +11,8 @@
     "capture": "npm run standalone && node tests/capture.mjs",
     "standalone": "npm run build && node scripts/standalone.mjs",
     "showcase": "npm run standalone && node scripts/showcase.mjs",
-    "walkthrough": "npm run standalone && node scripts/walkthrough.mjs"
+    "walkthrough": "npm run standalone && node scripts/walkthrough.mjs",
+    "capture:training": "npm run standalone && node scripts/training-capture.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -20,6 +21,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.1",
-    "@fontsource/ibm-plex-mono": "5.3.2"
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "three": "0.187.0"
   }
 }

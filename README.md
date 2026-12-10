@@ -10,6 +10,22 @@ In the clip, **EPG** and **FC2A** are names for two different kinds of cells. Wa
 
 [Watch the 16-second walkthrough](https://github.com/MarinJursic/fly-circuit-explorer/releases/download/v1.2.1/How-it-works.mp4) · [Download the offline explorer](https://github.com/MarinJursic/fly-circuit-explorer/releases/latest/download/Neural-Circuit-Atlas.html)
 
+## Explore a fly habitat
+
+Explore opens into a full-screen habitat. Drag food or rocks, change the wind, or tap near the fly while it forages. The dark HUD replays electrical activity recorded inside a fruit fly's brain. It shows the voltage strength and strongest frequency in the displayed second while the simulated fly continues to explore.
+
+[![Silent demo. The fly moves while the brain recording plays. The pointer moves a food source and switches the wind.](public/media/Fly-Brain-Recording.gif)](https://neural-circuit-atlas.vercel.app/media/Fly-Brain-Recording.mp4)
+
+[Open the live fly lab](https://neural-circuit-atlas.vercel.app/training.html) · [Play the silent MP4](https://neural-circuit-atlas.vercel.app/media/Fly-Brain-Recording.mp4) · [Habitat controls and recording source](docs/TRAINING.md#explore-the-habitat)
+
+## Train a fruit fly
+
+Run a trial to see which scent the fly chooses. Open **Scents** or select either dish to move it, remove it or change its reward. Swap the rewards and run more trials to see how its next choice changes. The brain view highlights model signals on real FlyWire neurons. **Replay** shows one fly’s 240 recorded choices.
+
+![A scent moves, the fly follows a reward, and reconstructed neurons brighten as the model updates.](docs/media/Training-Showcase.gif)
+
+The reward learner predicted the next choice better than the previous-choice baseline on 14 of 18 held-out sessions. Average log loss dropped from **0.666** to **0.648**. Lower is better. [Open the live fly lab](https://neural-circuit-atlas.vercel.app/training.html) · [Methods and sources](docs/TRAINING.md)
+
 ## What the results show
 
 **Shape alone picked the right kind for 726 of 843 cells.** When we added connection counts and wiring patterns, the number fell to **330 of 843**. For these two flies, shape was the more reliable guide.

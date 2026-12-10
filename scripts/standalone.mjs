@@ -1,61 +1,51 @@
-// Bundle the tested distribution for local file:// use, including font licences.
+// Bundle both Vite entries for file:// use, including local font licences.
 import fs from "node:fs/promises";
 import path from "node:path";
-const dir = "dist";
-let html = await fs.readFile(path.join(dir, "index.html"), "utf8");
-const readAsset = (url) => fs.readFile(path.join(dir, url.replace(/^\//, "")));
-const script = html.match(/<script\b[^>]+src="([^"]+)"[^>]*><\/script>/)[0];
-const style = html.match(/<link\b[^>]+href="([^"]+\.css)"[^>]*>/)[0];
-const js = (await readAsset(script.match(/src="([^"]+)"/)[1])).toString();
-let css = (await readAsset(style.match(/href="([^"]+)"/)[1])).toString();
-for (const m of [...css.matchAll(/url\((["']?)([^)'"]+)\1\)/g)]) {
-  const url = m[2];
-  if (url.startsWith("data:")) continue;
-  const data = await readAsset(url);
-  css = css.replace(
-    m[0],
-    () =>
-      "url(data:font/" +
-      path.extname(url).slice(1) +
-      ";base64," +
-      data.toString("base64") +
-      ")",
-  );
-}
+
+const directory = "dist";
+const readAsset = (url) => fs.readFile(path.join(directory, url.replace(/^\//, "")));
 const mark = await readAsset("/mark.svg");
-html = html.replaceAll(
-  "/mark.svg",
-  "data:image/svg+xml;base64," + mark.toString("base64"),
+const licenses = await Promise.all(
+  ["@fontsource-variable/inter", "@fontsource/ibm-plex-mono"].map((pkg) =>
+    fs.readFile("node_modules/" + pkg + "/LICENSE", "utf8")),
 );
+const threeLicense = await fs.readFile("node_modules/three/LICENSE", "utf8");
 const data = {};
-for (const name of [
-  "circuit",
-  "results",
-  "sources",
-  "transfer",
-  "diagnostics",
-  "specimens",
-])
-  data[name] = JSON.parse(
-    await fs.readFile("public/data/" + name + ".json", "utf8"),
-  );
-const licenses = [];
-for (const pkg of ["@fontsource-variable/inter", "@fontsource/ibm-plex-mono"])
-  licenses.push(await fs.readFile("node_modules/" + pkg + "/LICENSE", "utf8"));
-html = html
-  .replace(script, "")
-  .replace(style, () => "<style>" + css + "</style>");
-const inline = js.replace(/<\/script/gi, "<\\/script");
-html = html.replace(
-  "</body>",
-  () =>
-    '<script type="application/json" id="font-licenses">' +
-    JSON.stringify(licenses) +
-    "</script><script>window.atlasBundle=" +
-    JSON.stringify(data).replaceAll("<", "\\u003c") +
-    '</script><script type="module">' +
-    inline +
-    "</script></body>",
-);
+for (const name of ["circuit", "results", "sources", "transfer", "diagnostics", "specimens"]) {
+  data[name] = JSON.parse(await fs.readFile("public/data/" + name + ".json", "utf8"));
+}
+
+async function makeOffline(entry, output, companion, extra = "") {
+  let html = await fs.readFile(path.join(directory, entry), "utf8");
+  const [script, jsUrl] = html.match(/<script\b[^>]+src="([^"]+)"[^>]*><\/script>/);
+  const [style, cssUrl] = html.match(/<link\b[^>]+href="([^"]+\.css)"[^>]*>/);
+  const [js, styles] = await Promise.all([readAsset(jsUrl), readAsset(cssUrl)]);
+  let css = styles.toString();
+  for (const match of [...css.matchAll(/url\((["']?)([^)'"]+)\1\)/g)]) {
+    const url = match[2];
+    if (url.startsWith("data:")) continue;
+    const asset = await readAsset(url);
+    const mime = "data:font/" + path.extname(url).slice(1) + ";base64,";
+    css = css.replace(match[0], () => "url(" + mime + asset.toString("base64") + ")");
+  }
+  html = html.replaceAll("/mark.svg", "data:image/svg+xml;base64," + mark.toString("base64"))
+    .replaceAll('href="/training.html"', 'href="Teach-a-Fly.html"')
+    .replaceAll('href="/"', 'href="' + companion + '"')
+    .replace(script, "")
+    .replace(style, () => "<style>" + css + "</style>");
+  const inline = js.toString().replace(/<\/script/gi, "<\\/script");
+  html = html.replace("</body>", () =>
+    '<script type="application/json" id="font-licenses">' + JSON.stringify(licenses) +
+    '</script>' + extra + '<script type="module">' + inline + "</script></body>");
+  await fs.writeFile(path.join("outputs", output), html);
+}
+
 await fs.mkdir("outputs", { recursive: true });
-await fs.writeFile("outputs/Neural-Circuit-Atlas.html", html);
+const atlasData = '<script>window.atlasBundle=' +
+  JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>";
+await Promise.all([
+  makeOffline("index.html", "Neural-Circuit-Atlas.html", "Neural-Circuit-Atlas.html", atlasData),
+  makeOffline("training.html", "Teach-a-Fly.html", "Neural-Circuit-Atlas.html",
+    '<script type="application/json" id="three-license">' +
+    JSON.stringify(threeLicense) + "</script>"),
+]);

@@ -338,3 +338,13 @@ body.plate-focus .specimen-plate + .specimen-plate {
     );
   }
 }
+
+.folio-head .train-link {
+  align-self:center;
+  text-decoration:none;
+  color:#565b54;
+  font-size:13px;
+}
+.folio-head .train-link:hover { color:var(--folio-ink); text-decoration:underline; }
+@media (max-width:640px) { .folio-head .train-link { font-size:12px; } }
+@media (max-width:350px) { .folio-head .wordmark img { display:none; } .folio-head nav { gap:8px; } }
