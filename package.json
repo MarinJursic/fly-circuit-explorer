@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
     "build": "vite build",
+    "build:archive": "vite build --mode archive",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "test": "npm run standalone && playwright test",
     "capture": "npm run standalone && node tests/capture.mjs",
-    "standalone": "npm run build && node scripts/standalone.mjs",
+    "standalone": "npm run build && npm run build:archive && node scripts/standalone.mjs",
     "showcase": "npm run standalone && node scripts/showcase.mjs",
     "walkthrough": "npm run standalone && node scripts/walkthrough.mjs",
     "capture:training": "npm run standalone && node scripts/training-capture.mjs"

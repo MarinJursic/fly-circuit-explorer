@@ -1,10 +1,8 @@
-// Bundle both Vite entries for file:// use, including local font licences.
+// Bundle the habitat and the historical releases for file:// use.
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const directory = "dist";
-const readAsset = (url) => fs.readFile(path.join(directory, url.replace(/^\//, "")));
-const mark = await readAsset("/mark.svg");
+const mark = await fs.readFile("public/mark.svg");
 const licenses = await Promise.all(
   ["@fontsource-variable/inter", "@fontsource/ibm-plex-mono"].map((pkg) =>
     fs.readFile("node_modules/" + pkg + "/LICENSE", "utf8")),
@@ -15,7 +13,8 @@ for (const name of ["circuit", "results", "sources", "transfer", "diagnostics", 
   data[name] = JSON.parse(await fs.readFile("public/data/" + name + ".json", "utf8"));
 }
 
-async function makeOffline(entry, output, companion, extra = "") {
+async function makeOffline(directory, entry, output, companion, extra = "") {
+  const readAsset = (url) => fs.readFile(path.join(directory, url.replace(/^\//, "")));
   let html = await fs.readFile(path.join(directory, entry), "utf8");
   const [script, jsUrl] = html.match(/<script\b[^>]+src="([^"]+)"[^>]*><\/script>/);
   const [style, cssUrl] = html.match(/<link\b[^>]+href="([^"]+\.css)"[^>]*>/);
@@ -43,9 +42,10 @@ async function makeOffline(entry, output, companion, extra = "") {
 await fs.mkdir("outputs", { recursive: true });
 const atlasData = '<script>window.atlasBundle=' +
   JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>";
+const threeData = '<script type="application/json" id="three-license">' +
+  JSON.stringify(threeLicense) + "</script>";
 await Promise.all([
-  makeOffline("index.html", "Neural-Circuit-Atlas.html", "Neural-Circuit-Atlas.html", atlasData),
-  makeOffline("training.html", "Teach-a-Fly.html", "Neural-Circuit-Atlas.html",
-    '<script type="application/json" id="three-license">' +
-    JSON.stringify(threeLicense) + "</script>"),
+  makeOffline("dist", "index.html", "Fly-Lab.html", "Fly-Lab.html", threeData),
+  makeOffline("work/archive-dist", "archive/index.html", "Neural-Circuit-Atlas.html", "Neural-Circuit-Atlas.html", atlasData),
+  makeOffline("work/archive-dist", "archive/training.html", "Teach-a-Fly.html", "Neural-Circuit-Atlas.html", threeData),
 ]);

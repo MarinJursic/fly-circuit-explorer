@@ -291,7 +291,7 @@ export function makeHabitat(scene) {
       for (let i = 0; i < particles.count; i++) {
         const t = (time * .38 + i / particles.count) % 1;
         const seed = i * 2.399963;
-        const x = bait.position.x + wind * (t * 2.24) + Math.cos(seed) * (.11 + (wind ? .22 : .64) * t);
+        const x = bait.position.x + wind * (t * 2.24) + Math.cos(seed) * (.11 + (.64 - .42 * Math.abs(wind)) * t);
         const z = bait.position.z + Math.sin(seed + t) * (.13 + .58 * t) + Math.sin(time * 1.6 - t * 5 + index) * .15 * t;
         dot.position.set(x, .18 + Math.sin(Math.PI * t) * .23 + (i % 5) * .024, z);
         const size = t > .93 || Math.hypot(x, z) > 3.94 ? 0 : (.021 + roll(i) * .024) * (1 - .63 * t);
@@ -307,6 +307,7 @@ export function makeHabitat(scene) {
     group,
     baits,
     rocks,
+    setWind(value) { wind = value; },
     update(settings) {
       for (const entry of rocks) {
         const [x, z] = settings.obstacles[entry.index];

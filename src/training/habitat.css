@@ -1,0 +1,46 @@
+.camera-tools {
+  position: absolute;
+  z-index: 3;
+  top: max(16px, calc(env(safe-area-inset-top) + 10px));
+  right: var(--frame-edge);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.camera-tools .icon-button {
+  border: 1px solid #d5d4cb;
+  border-radius: 9px;
+  background: #fafaf8f5;
+  box-shadow: 0 2px 6px #3230240b;
+}
+.camera-tools .icon-button:hover,
+.camera-tools .icon-button[aria-pressed="true"] { border-color: #b7ad9e; background: #f0ece4; color: #694420; }
+
+.habitat-state {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--viewport-bottom) + 144px);
+  left: var(--frame-edge);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid #d5d4cb;
+  border-radius: 7px;
+  background: #fafaf8f5;
+  color: #35332d;
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.habitat-state::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-fill); }
+
+.scent-settings[data-workspace="habitat"]:not([data-scope="food"]) {
+  top: max(70px, calc(env(safe-area-inset-top) + 64px));
+}
+@media (max-width: 640px) {
+  .scene[data-workspace="habitat"] .habitat-hint { bottom: calc(var(--viewport-bottom) + 180px); }
+  .scent-settings[data-workspace="habitat"][data-scope="food"] { bottom: calc(var(--viewport-bottom) + 185px); }
+}

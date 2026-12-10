@@ -1,24 +1,22 @@
-# Train a fruit fly
-
-Change which scent pays off, then watch the fly’s next choice. If you swap the rewards, its old expectations carry over and gradually adapt. Use this experiment to ask whether a fly is repeating its previous choice or responding to what paid off.
-
-Open `/training.html` from `npm run dev`, or run `npm run standalone` and open `outputs/Teach-a-Fly.html`. The two offline editions link to each other when kept in the same folder.
+# Fly Lab methods
 
 ## Explore the habitat
 
-Explore fills the viewport and the fly starts walking as soon as the habitat opens. Drag fruit, yeast, or a rock to change the environment while it forages. Tap the ground near the fly to send it briefly away. Click **Wind** to cycle between directions and still air. Drag empty ground to orbit, right-drag to pan, and scroll or pinch to zoom.
+Fly Lab opens at `/` and the fly starts walking as soon as the habitat opens. Drag fruit, yeast, or a rock to change the environment while it forages. Tap near the fly to send it briefly away. Click **Wind** to cycle between directions and still air. Drag empty ground to orbit, right-drag to pan, and scroll or pinch to zoom. Run `npm run standalone` and open `outputs/Fly-Lab.html` to explore offline.
 
 The **Fly brain LFP** HUD loops an 18-second recording from the most central bipolar channel of the first awake fly in the Monash release. The waveform shows one second at a time, centered on its mean voltage. The numeric readouts give its root-mean-square voltage in microvolts and the strongest frequency bin between 1 and 80 Hz. The spectrum uses a linear detrend and a Hann window. The measurements come from a tethered fly during the rest period between air puffs and visual stimulation. The habitat fly moves independently of the recording. [Monash source data](https://doi.org/10.26180/5ebe420ae8d89) · [Recording methods](https://doi.org/10.1371/journal.pcbi.1008722)
 
 Run `python -m analysis.recording` with the project Python dependencies to rebuild the HUD data. It verifies the source SHA-256 and extracts 18,000 samples at 1 kHz from the published array. The compact copy stores samples at 0.01 µV resolution and uses a 125 ms step between windows. Reduced motion updates the display every 500 ms. This excerpt describes one recording and one channel.
 
-Select a food marker to move or remove that food. Open **Info → Habitat controls** for keyboard placement, food switches, a nearby ground tap, or the plume, trail, and shade overlays. Wind cycles through both directions and still air. Hover over an icon or focus it with the keyboard to read its name. Reduced-motion mode uses steadier visual updates and starts with scent particles off.
+Select a food marker to move or remove that food. Open **Info → Habitat controls** for keyboard placement, food switches, a nearby ground tap, or the plume, trail, and shade overlays. Hover over an icon or focus it with the keyboard to read its name. Reduced-motion mode uses steadier visual updates and starts with scent particles off.
 
-The browser model uses a simple odor field in scene units. Wind carries odor downwind. Odor detection biases walking upwind, and odor loss triggers a short search. The fly turns around rocks and the boundary, and pauses when it reaches food. Food visits include repeat visits. The airflow and source controls change the model inputs. Shade and the optional overlays change the view. A ground tap is a short-range steering rule in the habitat model.
+The browser model uses an illustrative odor field in scene units. Wind carries odor downwind. Odor detection biases walking upwind, and odor loss can trigger a short search. Airflow changes over 0.9 seconds. The direction, plume shape, and foliage use the same changing wind value. The fly turns around rocks and the boundary, and pauses to eat when it reaches food. Its displayed pace is 1.45 times the archive's pace.
 
-With the evaluation seed and starting food placement, the fly made two food visits in the first eight simulated seconds with west-to-east wind. It made zero in the same interval with still air or reversed wind. This checks that the controls produce different routes in the model. The habitat is an interactive illustration, with no fitted locomotion, airflow measurements, or live recordings. [Odor onset and loss in walking flies](https://doi.org/10.7554/eLife.37815) · [Navigation in intermittent odor plumes](https://doi.org/10.7554/eLife.57524) · [NeuroMechFly v2 context](https://doi.org/10.1038/s41592-024-02497-y)
+With the same starting placement and one fixed seed, the current model first reached food at 1.1 seconds with west-to-east wind, 2.1 seconds in still air, and 7.4 seconds with reversed wind. These are examples from the illustrative model. [Odor onset and loss in walking flies](https://doi.org/10.7554/eLife.37815) · [Navigation in intermittent odor plumes](https://doi.org/10.7554/eLife.57524)
 
-## What each view shows
+## Archived scent-learning experiment
+
+The local archive contains the previous Explore, Train, and Replay views. Run `npm run standalone` and open `outputs/Teach-a-Fly.html` to use it.
 
 | Layer | What you see | Where it comes from |
 | --- | --- | --- |

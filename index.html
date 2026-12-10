@@ -1,216 +1,138 @@
 <!doctype html>
 <html lang="en" data-type="software">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Fly Circuit Explorer · Neuron matches</title>
-    <meta
-      name="description"
-      content="Inspect reconstructed fruit-fly compass neurons and compare neuron-type retrieval from anatomy and connectivity."
-    />
-    <meta name="page-type" content="software" />
-    <meta name="site-kind" content="software" />
-    <meta name="theme-color" content="#f6f5f0" />
-    <meta property="og:title" content="Fly Circuit Explorer" />
-    <meta
-      property="og:description"
-      content="Compare reconstructed fruit-fly neurons and see which published type each method predicts."
-    />
-    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
+    <meta name="theme-color" content="#f5f5f4">
+    <meta name="description" content="Explore a fruit fly’s 3D habitat. Move food, change the wind, and watch what it does.">
+    <link rel="icon" type="image/svg+xml" href="/mark.svg">
+    <title>Fly Lab</title>
   </head>
-  <body>
-    <a class="skip" href="#specimens">Skip to neuron matches</a>
-    <header class="folio-head">
-      <a
-        class="wordmark"
-        href="#specimens"
-        aria-label="Fly Circuit Explorer home"
-        ><img src="/mark.svg" width="25" height="25" alt="" />Fly Circuit
-        Explorer</a
-      >
-      <nav aria-label="Workspace">
-        <a class="train-link" href="/training.html">Fly lab</a>
-        <button id="navMatches" aria-current="page">Matches</button
-        ><button id="navExplorer">Circuit</button
-        ><button data-dialog="experiment">Study</button>
-      </nav>
-    </header>
-    <main id="specimens" tabindex="-1">
-      <h1 class="sr">Neuron type matches across fruit flies</h1>
-      <section
-        class="plates"
-        aria-label="Compare a query neuron and its predicted match"
-      >
-        <figure class="specimen-plate">
-          <figcaption>
-            <span class="plate-role">Query <span> / </span> FlyWire</span>
-            <h2 id="query-type"></h2>
-          </figcaption>
-          <canvas
-            id="query-drawing"
-            tabindex="0"
-            aria-label="Query skeleton. Drag or use arrow keys to rotate both neurons. Use plus and minus to zoom. Press Home to reset."
-          ></canvas>
-          <span class="body-number" id="query-id"></span>
-        </figure>
-        <figure class="specimen-plate match-plate">
-          <figcaption>
-            <span class="plate-role"
-              >Prediction <span> / </span> Hemibrain</span
-            >
-            <h2 id="match-type"></h2>
-          </figcaption>
-          <canvas
-            id="match-drawing"
-            tabindex="0"
-            aria-label="Predicted reference skeleton. Drag or use arrow keys to rotate both neurons. Use plus and minus to zoom. Press Home to reset."
-          ></canvas>
-          <span class="body-number" id="match-id"></span>
-        </figure>
-      </section>
-      <div class="folio-controls">
-        <div class="case-picker">
-          <button
-            id="case-prev"
-            class="round-control prev"
-            aria-label="Previous specimen"
-          >
-            <i data-icon="chev"></i></button
-          ><span id="case-count"></span
-          ><button
-            id="case-next"
-            class="round-control"
-            aria-label="Next specimen"
-          >
-            <i data-icon="chev"></i>
-          </button>
-        </div>
-        <div class="model-picker" role="group" aria-label="Prediction method">
-          <button data-method="nblast" aria-pressed="true">Shape</button
-          ><button data-method="primary" aria-pressed="false">
-            Shape + wiring
-          </button>
-        </div>
-        <div class="folio-tools">
-          <button data-dialog="sources" class="credits">Sources</button
-          ><button
-            class="round-control"
-            id="focus-plates"
-            aria-label="Hide labels"
-            title="Hide labels (F)"
-          >
-            <i data-icon="expand"></i>
-          </button>
-        </div>
-      </div>
-      <p class="sr" id="specimen-status" role="status"></p>
-      <button
-        id="exit-focus"
-        class="round-control"
-        hidden
-        aria-label="Show labels"
-        title="Show labels (Escape)"
-      >
-        <i data-icon="collapse"></i>
-      </button>
-    </main>
-    <main class="wrap" id="workspace" tabindex="-1" hidden>
-      <div class="mast">
-        <div>
-          <p class="crumb">
-            <span>Drosophila melanogaster</span><b>/</b> Central complex
-          </p>
-          <h1>Compass circuit</h1>
-        </div>
-        <p class="circuit-size">
-          <span id="n-neurons"></span> neurons ·
-          <span id="n-edges"></span> directed connections
-        </p>
-      </div>
-      <div class="workgrid">
-        <section class="pane scene" aria-labelledby="scene-title">
-          <div class="panehead">
-            <h2 id="scene-title"><i data-icon="cube"></i> Reconstruction</h2>
-            <div class="seg" aria-label="Reconstruction view">
-              <button id="spatial" aria-pressed="true">
-                <i data-icon="orbit"></i>3D view</button
-              ><button id="list" aria-pressed="false">
-                <i data-icon="list"></i>List
-              </button>
-            </div>
+  <body data-lab-view="habitat">
+    <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5m0-8h.01"/></symbol>
+      <symbol id="icon-top" viewBox="0 0 24 24"><path d="M5 9V5h4m6 0h4v4M5 15v4h4m6 0h4v-4"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-follow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><circle cx="12" cy="12" r="1"/></symbol>
+      <symbol id="icon-wind-right" viewBox="0 0 24 24"><path d="M4 8h9a2 2 0 1 0-2-2m-7 11h7a2 2 0 1 1-2 2m-5-7h16m-3-3 3 3-3 3"/></symbol>
+      <symbol id="icon-wind-left" viewBox="0 0 24 24"><path d="M20 8h-9a2 2 0 1 1 2-2m7 11h-7a2 2 0 1 0 2 2m5-7H4m3-3-3 3 3 3"/></symbol>
+      <symbol id="icon-wind-off" viewBox="0 0 24 24"><path d="M4 8h3m8 0h2a2 2 0 1 0-2-2M4 12h7m5 0h4m-16 5h10M4 4l16 16"/></symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M7 5v6m0 4v4m10-14v2m0 4v8"/><circle cx="7" cy="13" r="2"/><circle cx="17" cy="9" r="2"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+      <symbol id="icon-fruit" viewBox="0 0 24 24"><path d="M12 8.5c-1.5 0-2.6-1.4-4.4-1C3 8.6 4.5 18.5 8.7 20c1.4.5 2-.4 3.3-.4s1.9.9 3.3.4C19.5 18.5 21 8.6 16.4 7.5c-1.8-.4-2.9 1-4.4 1Zm0 0c-.4-2 .2-4 2.5-5"/></symbol>
+      <symbol id="icon-yeast" viewBox="0 0 24 24"><path d="M4.5 12.5h15v3.7c0 2-3.4 3.4-7.5 3.4s-7.5-1.4-7.5-3.4Zm0 0c0 1.5 3.4 2.7 7.5 2.7s7.5-1.2 7.5-2.7"/><path d="M4.5 12.5C4.5 11 7.9 10 12 10s7.5 1 7.5 2.5"/><circle cx="9" cy="6.8" r="1.15"/><circle cx="14.8" cy="5.6" r="1.55"/></symbol>
+      <symbol id="icon-move" viewBox="0 0 24 24"><path d="M12 3.5v17m-8.5-8.5h17M9.5 6 12 3.5 14.5 6m-5 12 2.5 2.5 2.5-2.5M6 9.5 3.5 12 6 14.5m12-5 2.5 2.5-2.5 2.5"/></symbol>
+      <symbol id="icon-left" viewBox="0 0 24 24"><path d="M19 12H5m5-5-5 5 5 5"/></symbol>
+      <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/></symbol>
+      <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></symbol>
+      <symbol id="icon-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+      <symbol id="icon-done" viewBox="0 0 24 24"><path d="m5.5 12 4.2 4.4 8.8-9.2"/></symbol>
+      <symbol id="icon-plume" viewBox="0 0 24 24"><path d="M4 17c5.8 1.4 4.2-8.2 9-7.1 2.2.5 2.2 2.5 4 2.3m-7-7.3c3.4-1.1 6.5 1.1 8 3m-5 8c2.3 2.3 5.3 1.7 7-.2"/><circle cx="5" cy="10" r=".8"/></symbol>
+      <symbol id="icon-trail" viewBox="0 0 24 24"><path d="M4 19c6.3-7.2 2-12 9.5-11.5 2.6.1 3.7-1 5.5-3" stroke-dasharray="1 3"/><path d="m15.5 4.5 3.5-.5-.2 3.5"/></symbol>
+      <symbol id="icon-shade" viewBox="0 0 24 24"><path d="M12 4.5a7.5 7.5 0 1 0 7.5 7.5A6.2 6.2 0 0 1 12 4.5Z"/></symbol>
+      <symbol id="icon-rock" viewBox="0 0 24 24"><path d="m4 15 3-6 6-4 5 3 2.4 7.8-5.4 3.1-8.4-.8L4 15Z"/><path d="m7 9 4.5 1.8L13 5m-1.5 5.8L15 19m-3.5-8.2L18 8"/></symbol>
+      <symbol id="icon-tap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="5.1"/><circle cx="12" cy="12" r="8.2" stroke-dasharray="1.7 2.1"/></symbol>
+    </svg>
+    <a class="skip" href="#lab">Skip to the habitat</a>
+    <main id="lab" tabindex="-1">
+      <h1 class="sr-only">Fly Lab</h1>
+      <div class="workbench" aria-label="Fly habitat simulation">
+        <section class="scene" id="arena" data-workspace="habitat" aria-labelledby="arena-title">
+          <h2 id="arena-title" class="sr-only">Fly habitat</h2>
+          <canvas id="world" aria-label="3D scent arena with two movable scent sources. Drag to orbit and zoom with scroll or pinch." role="img"></canvas>
+          <div class="camera-tools" role="group" aria-label="View controls">
+            <button type="button" class="quiet-button icon-button" id="follow-view" aria-label="Follow the fly" data-tooltip aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-follow"></use></svg></button>
+            <button type="button" class="quiet-button icon-button" id="view-toggle" aria-label="Top view" data-tooltip aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-top"></use></svg></button>
+            <button type="button" class="quiet-button icon-button" id="open-method" aria-label="Methods and credits" data-tooltip><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info"></use></svg></button>
           </div>
-          <div class="stage" id="stage">
-            <canvas
-              id="canvas"
-              tabindex="0"
-              aria-label="Rotatable three-dimensional neuron skeletons. Use arrow keys to rotate, plus and minus to zoom, Home to reset. Select any neuron using the list view."
-            ></canvas>
-            <div class="stage-caption mono" id="scene-caption">
-              MaleCNS / SWC
+          <span class="habitat-hint" id="habitat-hint" aria-hidden="true">Drag food or rocks · Tap near the fly</span>
+          <button type="button" id="marker-a" class="scent-marker" aria-label="Edit fruit" aria-controls="scent-settings" aria-expanded="false" data-tooltip><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-fruit"></use></svg></button>
+          <button type="button" id="marker-b" class="scent-marker" aria-label="Edit yeast" aria-controls="scent-settings" aria-expanded="false" data-tooltip><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-yeast"></use></svg></button>
+          <p class="habitat-state" id="habitat-state" aria-live="polite" aria-atomic="true">Walking</p>
+          <aside class="fly-hud" id="fly-hud" aria-labelledby="fly-hud-title">
+            <div class="lfp-heading">
+              <h2 id="fly-hud-title">Fly brain LFP</h2>
+              <a class="lfp-source" href="https://doi.org/10.26180/5ebe420ae8d89" aria-label="Recorded fly brain signal source">Recorded</a>
             </div>
-            <div class="camera-tools" aria-label="Camera controls">
-              <button id="zoom-in" aria-label="Zoom in" title="Zoom in">
-                <i data-icon="plus"></i></button
-              ><button id="zoom-out" aria-label="Zoom out" title="Zoom out">
-                <i data-icon="minus"></i></button
-              ><button
-                id="reset-camera"
-                aria-label="Reset camera"
-                title="Reset camera"
-              >
-                <i data-icon="reset"></i>
-              </button>
+            <dl class="lfp-numbers">
+              <div><dt class="sr-only">Root-mean-square voltage</dt><dd><span id="lfp-rms">—</span> <small>µV RMS</small></dd></div>
+              <div><dt class="sr-only">Peak frequency</dt><dd><span id="lfp-peak">—</span> <small>Hz peak</small></dd></div>
+            </dl>
+            <div class="lfp-plot">
+              <canvas id="habitat-recording" role="img" aria-label="One second of recorded electrical activity from the central fly brain"></canvas>
+              <span class="lfp-voltage-scale" aria-hidden="true">50 µV</span>
+              <div class="lfp-time-scale" aria-hidden="true">1 s</div>
             </div>
-            <div class="stage-hint">
-              <i data-icon="rotate"></i>Drag to rotate
+            <div class="sr-only">
+              <p>Model scent <span id="habitat-scent">None</span></p>
+              <p><span id="visit-count">0</span> <span id="visit-label">food visits</span></p>
             </div>
-          </div>
-          <div id="neuron-list" hidden></div>
-          <div class="legend">
-            <span><em class="dot gold"></em>Selected neuron</span
-            ><span id="legend-context"
-              ><em class="dot silver"></em>Circuit context</span
-            ><span class="legend-far mono" id="visible-count"></span>
+          </aside>
+          <div class="habitat-tools" id="habitat-tools">
+            <p id="habitat-feedback" class="habitat-feedback" hidden aria-hidden="true"></p>
+            <button type="button" class="quiet-button icon-button wind-badge" id="wind-badge" aria-label="Wind: West to east" data-tooltip><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wind-right"></use></svg></button>
           </div>
         </section>
-        <section class="pane inspector" aria-labelledby="inspector-title">
-          <div class="panehead">
-            <h2 id="inspector-title">
-              <i data-icon="sliders"></i> Neuron inspector
-            </h2>
-          </div>
-          <div class="inspect-body">
-            <label for="neuron-select" class="eyebrow">Selected neuron</label>
-            <div class="selectwrap">
-              <em class="dot gold"></em
-              ><select id="neuron-select"></select
-              ><i data-icon="chevdown"></i>
+
+      </div>
+
+      <p id="trial-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div id="scent-settings" class="scent-settings" data-workspace="habitat" popover="manual" role="group" aria-labelledby="scent-settings-title">
+        <div class="settings-head">
+          <h2 class="sr-only" id="scent-settings-title">Habitat</h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="palette-symbol"><use href="#icon-sliders"></use></svg>
+          <button type="button" class="quiet-button icon-button" id="scents-close" aria-label="Close habitat" data-tooltip><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+        </div>
+        <div id="arena-tools">
+          <div class="scent-list" role="group" aria-label="Scent sources">
+            <div class="scent-row" id="scent-row-a">
+              <label class="icon-field icon-toggle" data-tooltip><input type="checkbox" id="enable-a" aria-label="Fruit" checked><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-fruit"></use></svg></label>
+              <button type="button" class="quiet-button icon-button" id="move-a" aria-label="Move fruit" data-tooltip aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-move"></use></svg></button>
             </div>
-            <div id="identity" class="identity"></div>
-            <div id="connections"></div>
+            <div class="scent-row" id="scent-row-b">
+              <label class="icon-field icon-toggle" data-tooltip><input type="checkbox" id="enable-b" aria-label="Yeast" checked><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-yeast"></use></svg></label>
+              <button type="button" class="quiet-button icon-button" id="move-b" aria-label="Move yeast" data-tooltip aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-move"></use></svg></button>
+            </div>
           </div>
-        </section>
+          <div id="move-controls" class="move-controls" hidden aria-label="Move the selected object with the keyboard">
+            <button type="button" class="quiet-button icon-button" id="move-left" aria-label="Move left" data-tooltip data-move="left"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-left"></use></svg></button>
+            <button type="button" class="quiet-button icon-button" id="move-back" aria-label="Move farther" data-tooltip data-move="back"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-up"></use></svg></button>
+            <button type="button" class="quiet-button icon-button" id="move-forward" aria-label="Move closer" data-tooltip data-move="forward"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-down"></use></svg></button>
+            <button type="button" class="quiet-button icon-button" id="move-right" aria-label="Move right" data-tooltip data-move="right"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-right"></use></svg></button>
+            <button type="button" class="quiet-button icon-button" id="place-done" aria-label="Done" data-tooltip><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-done"></use></svg></button>
+          </div>
+          <p id="place-hint" hidden>Tap an open spot or use the arrows.</p>
+          <div id="habitat-controls" class="habitat-controls">
+            <div class="habitat-options" role="group" aria-label="Habitat effects">
+              <label class="icon-field icon-toggle" data-tooltip><input type="checkbox" id="habitat-plume" aria-label="Odor plume" checked><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plume"></use></svg></label>
+              <label class="icon-field icon-toggle" data-tooltip><input type="checkbox" id="habitat-trail" aria-label="Trail" checked><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-trail"></use></svg></label>
+              <label class="icon-field icon-toggle" data-tooltip><input type="checkbox" id="habitat-shade" aria-label="Shade"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shade"></use></svg></label>
+            </div>
+            <div class="habitat-rock-controls" role="group" aria-label="Environment">
+              <label class="icon-field icon-select" data-tooltip>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-rock"></use></svg><select id="rock-choice" aria-label="Rock"><option value="0">West rock</option><option value="4">East rock</option><option value="5">Middle rock</option></select>
+              </label>
+              <button type="button" class="quiet-button icon-button" id="move-rock" aria-label="Move rock" data-tooltip><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-move"></use></svg></button>
+              <button type="button" class="quiet-button icon-button" id="habitat-tap" aria-label="Tap near the fly" data-tooltip><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tap"></use></svg></button>
+            </div>
+          </div>
+        </div>
       </div>
-      <footer>
-        <span
-          ><em class="dot small"></em> Janelia FlyEM
-          <span class="slash">/</span> MaleCNS v1.0</span
-        ><button class="text-btn" data-dialog="sources">
-          Sources <i data-icon="arrow"></i>
-        </button>
-      </footer>
-      <p id="status" role="status" class="sr"></p>
-      <noscript>Enable JavaScript to inspect the circuit.</noscript>
     </main>
-    <dialog id="dialog" aria-labelledby="dialog-title">
-      <div class="dlg-header">
-        <span class="eyebrow" id="dlg-category"></span
-        ><button id="dismiss" aria-label="Close dialog">
-          <i data-icon="close"></i>
-        </button>
-      </div>
-      <div id="dlg-content"></div>
+    <div id="control-tooltip" class="control-tooltip" popover="manual" aria-hidden="true"></div>
+    <dialog aria-labelledby="methods-title" id="methods">
+      <form method="dialog"><button class="quiet-button" type="submit">Close</button></form>
+      <h2 id="methods-title">Methods and credits</h2>
+      <p>Drag food or rocks. Tap near the fly to make it move away. Drag the ground to orbit, right-drag to pan, and scroll or pinch to zoom. The wind button cycles through both directions and still air.</p>
+      <p>The status above the HUD describes the simulated fly. The HUD replays 18 seconds recorded from the central brain of an awake fly in a separate lab experiment.</p>
+      <button type="button" class="quiet-button habitat-settings-link" id="habitat-toggle" aria-controls="scent-settings">Habitat controls</button>
+      <ul>
+        <li><a href="https://doi.org/10.26180/5ebe420ae8d89">Fly brain recording</a></li>
+        <li><a href="https://doi.org/10.7554/eLife.37815">Odor-guided walking</a> · <a href="https://doi.org/10.7554/eLife.57524">Navigation in plumes</a></li>
+      </ul>
     </dialog>
-    <script type="module" src="/src/main.js"></script>
+    <noscript>Enable JavaScript to explore the fly habitat.</noscript>
+    <script type="module" src="/src/training/habitat-app.js"></script>
   </body>
 </html>

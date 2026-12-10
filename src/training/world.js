@@ -202,7 +202,7 @@ function makeTrack(scene) {
   };
 }
 
-export function createWorld(canvas, markers, { onPlace, reducedMotion, direct }) {
+export function createWorld(canvas, markers, { onPlace, reducedMotion, direct, habitatScale = .68, gaitScale = 1 }) {
   const scene = new THREE.Scene();
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
   // Detect failed shader setup before registering the interactive render loop.
@@ -432,7 +432,7 @@ export function createWorld(canvas, markers, { onPlace, reducedMotion, direct })
       laboratory.visible = !active;
       habitat.group.visible = active;
       controls.enablePan = active;
-      fly.scale.setScalar(active ? .68 : 1);
+      fly.scale.setScalar(active ? habitatScale : 1);
       followFly = false;
       grabbed = false;
       topView = false;
@@ -453,8 +453,12 @@ export function createWorld(canvas, markers, { onPlace, reducedMotion, direct })
       for (let i = 0; i < markers.length; i++) markers[i].classList.toggle("preferred", i === 0);
       dirty = true;
     },
+    wind(value) {
+      habitat.setWind(value);
+    },
     roamFrame(state) {
       roamTime = state.time;
+      const gait = roamTime * 28 * gaitScale;
       pulse.visible = state.tap !== null;
       if (state.tap) {
         const age = Math.max(0, Math.min(1, (roamTime - state.tap.time) / tapDuration));
@@ -462,10 +466,10 @@ export function createWorld(canvas, markers, { onPlace, reducedMotion, direct })
         pulse.scale.setScalar(reducedMotion ? .33 : .17 + age * .93);
         pulse.material.opacity = .94 * (1 - age);
       }
-      fly.position.set(state.x, state.contact < 0 && !reducedMotion ? Math.abs(Math.sin(roamTime * 28)) * .012 : 0, state.z);
+      fly.position.set(state.x, state.contact < 0 && !reducedMotion ? Math.abs(Math.sin(gait)) * .012 : 0, state.z);
       fly.rotation.y = Math.atan2(-Math.cos(state.heading), -Math.sin(state.heading));
       for (const [i, leg] of fly.userData.legs.entries()) {
-        leg.rotation.y = state.contact < 0 && !reducedMotion ? Math.sin(roamTime * 28 + (i % 2) * Math.PI) * .095 : 0;
+        leg.rotation.y = state.contact < 0 && !reducedMotion ? Math.sin(gait + (i % 2) * Math.PI) * .095 : 0;
       }
       const last = state.trail.at(-1);
       if (last !== lastTrailPoint) {
@@ -540,7 +544,7 @@ export function createWorld(canvas, markers, { onPlace, reducedMotion, direct })
   };
 }
 
-export function flatWorld(canvas, markers, { onPlace, direct }) {
+export function flatWorld(canvas, markers, { onPlace, direct, habitatScale = .68 }) {
   // A separate canvas is needed when the browser refused a WebGL context.
   const fallback = canvas.cloneNode();
   canvas.replaceWith(fallback);
@@ -601,7 +605,7 @@ export function flatWorld(canvas, markers, { onPlace, direct }) {
       if (habitat && setting.plume) {
         ctx.fillStyle = "#b7773c38";
         ctx.beginPath();
-        ctx.ellipse(px + setting.wind * .51 * size, py, (setting.wind ? 1.1 : .63) * size, .47 * size, 0, 0, tau);
+        ctx.ellipse(px + setting.wind * .51 * size, py, (.63 + .47 * Math.abs(setting.wind)) * size, .47 * size, 0, 0, tau);
         ctx.fill();
       }
       drawCircle(px, py, .48 * size, habitat ? "#d1b491" : "#f7f7f8");
@@ -613,7 +617,7 @@ export function flatWorld(canvas, markers, { onPlace, direct }) {
     const py = height / 2 + z * size;
     ctx.save();
     ctx.translate(px, py);
-    if (habitat) { ctx.rotate(heading + Math.PI / 2); ctx.scale(.68, .68); }
+    if (habitat) { ctx.rotate(heading + Math.PI / 2); ctx.scale(habitatScale, habitatScale); }
     ctx.fillStyle = "#f2f1f0";
     for (const side of [-1, 1]) {
       ctx.beginPath();
@@ -660,6 +664,7 @@ export function flatWorld(canvas, markers, { onPlace, direct }) {
       pulse = state.tap; time = state.time;
       draw();
     },
+    wind() {},
     follow() {},
     grab() {},
     highlight() {},

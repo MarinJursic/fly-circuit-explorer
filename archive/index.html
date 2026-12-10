@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fly Circuit Explorer · Neuron matches</title>
+    <meta
+      name="description"
+      content="Inspect reconstructed fruit-fly compass neurons and compare neuron-type retrieval from anatomy and connectivity."
+    />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta property="og:title" content="Fly Circuit Explorer" />
+    <meta
+      property="og:description"
+      content="Compare reconstructed fruit-fly neurons and see which published type each method predicts."
+    />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#specimens">Skip to neuron matches</a>
+    <header class="folio-head">
+      <a
+        class="wordmark"
+        href="#specimens"
+        aria-label="Fly Circuit Explorer home"
+        ><img src="/mark.svg" width="25" height="25" alt="" />Fly Circuit
+        Explorer</a
+      >
+      <nav aria-label="Workspace">
+        <a class="train-link" href="/training.html">Fly lab</a>
+        <button id="navMatches" aria-current="page">Matches</button
+        ><button id="navExplorer">Circuit</button
+        ><button data-dialog="experiment">Study</button>
+      </nav>
+    </header>
+    <main id="specimens" tabindex="-1">
+      <h1 class="sr">Neuron type matches across fruit flies</h1>
+      <section
+        class="plates"
+        aria-label="Compare a query neuron and its predicted match"
+      >
+        <figure class="specimen-plate">
+          <figcaption>
+            <span class="plate-role">Query <span> / </span> FlyWire</span>
+            <h2 id="query-type"></h2>
+          </figcaption>
+          <canvas
+            id="query-drawing"
+            tabindex="0"
+            aria-label="Query skeleton. Drag or use arrow keys to rotate both neurons. Use plus and minus to zoom. Press Home to reset."
+          ></canvas>
+          <span class="body-number" id="query-id"></span>
+        </figure>
+        <figure class="specimen-plate match-plate">
+          <figcaption>
+            <span class="plate-role"
+              >Prediction <span> / </span> Hemibrain</span
+            >
+            <h2 id="match-type"></h2>
+          </figcaption>
+          <canvas
+            id="match-drawing"
+            tabindex="0"
+            aria-label="Predicted reference skeleton. Drag or use arrow keys to rotate both neurons. Use plus and minus to zoom. Press Home to reset."
+          ></canvas>
+          <span class="body-number" id="match-id"></span>
+        </figure>
+      </section>
+      <div class="folio-controls">
+        <div class="case-picker">
+          <button
+            id="case-prev"
+            class="round-control prev"
+            aria-label="Previous specimen"
+          >
+            <i data-icon="chev"></i></button
+          ><span id="case-count"></span
+          ><button
+            id="case-next"
+            class="round-control"
+            aria-label="Next specimen"
+          >
+            <i data-icon="chev"></i>
+          </button>
+        </div>
+        <div class="model-picker" role="group" aria-label="Prediction method">
+          <button data-method="nblast" aria-pressed="true">Shape</button
+          ><button data-method="primary" aria-pressed="false">
+            Shape + wiring
+          </button>
+        </div>
+        <div class="folio-tools">
+          <button data-dialog="sources" class="credits">Sources</button
+          ><button
+            class="round-control"
+            id="focus-plates"
+            aria-label="Hide labels"
+            title="Hide labels (F)"
+          >
+            <i data-icon="expand"></i>
+          </button>
+        </div>
+      </div>
+      <p class="sr" id="specimen-status" role="status"></p>
+      <button
+        id="exit-focus"
+        class="round-control"
+        hidden
+        aria-label="Show labels"
+        title="Show labels (Escape)"
+      >
+        <i data-icon="collapse"></i>
+      </button>
+    </main>
+    <main class="wrap" id="workspace" tabindex="-1" hidden>
+      <div class="mast">
+        <div>
+          <p class="crumb">
+            <span>Drosophila melanogaster</span><b>/</b> Central complex
+          </p>
+          <h1>Compass circuit</h1>
+        </div>
+        <p class="circuit-size">
+          <span id="n-neurons"></span> neurons ·
+          <span id="n-edges"></span> directed connections
+        </p>
+      </div>
+      <div class="workgrid">
+        <section class="pane scene" aria-labelledby="scene-title">
+          <div class="panehead">
+            <h2 id="scene-title"><i data-icon="cube"></i> Reconstruction</h2>
+            <div class="seg" aria-label="Reconstruction view">
+              <button id="spatial" aria-pressed="true">
+                <i data-icon="orbit"></i>3D view</button
+              ><button id="list" aria-pressed="false">
+                <i data-icon="list"></i>List
+              </button>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <canvas
+              id="canvas"
+              tabindex="0"
+              aria-label="Rotatable three-dimensional neuron skeletons. Use arrow keys to rotate, plus and minus to zoom, Home to reset. Select any neuron using the list view."
+            ></canvas>
+            <div class="stage-caption mono" id="scene-caption">
+              MaleCNS / SWC
+            </div>
+            <div class="camera-tools" aria-label="Camera controls">
+              <button id="zoom-in" aria-label="Zoom in" title="Zoom in">
+                <i data-icon="plus"></i></button
+              ><button id="zoom-out" aria-label="Zoom out" title="Zoom out">
+                <i data-icon="minus"></i></button
+              ><button
+                id="reset-camera"
+                aria-label="Reset camera"
+                title="Reset camera"
+              >
+                <i data-icon="reset"></i>
+              </button>
+            </div>
+            <div class="stage-hint">
+              <i data-icon="rotate"></i>Drag to rotate
+            </div>
+          </div>
+          <div id="neuron-list" hidden></div>
+          <div class="legend">
+            <span><em class="dot gold"></em>Selected neuron</span
+            ><span id="legend-context"
+              ><em class="dot silver"></em>Circuit context</span
+            ><span class="legend-far mono" id="visible-count"></span>
+          </div>
+        </section>
+        <section class="pane inspector" aria-labelledby="inspector-title">
+          <div class="panehead">
+            <h2 id="inspector-title">
+              <i data-icon="sliders"></i> Neuron inspector
+            </h2>
+          </div>
+          <div class="inspect-body">
+            <label for="neuron-select" class="eyebrow">Selected neuron</label>
+            <div class="selectwrap">
+              <em class="dot gold"></em
+              ><select id="neuron-select"></select
+              ><i data-icon="chevdown"></i>
+            </div>
+            <div id="identity" class="identity"></div>
+            <div id="connections"></div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span
+          ><em class="dot small"></em> Janelia FlyEM
+          <span class="slash">/</span> MaleCNS v1.0</span
+        ><button class="text-btn" data-dialog="sources">
+          Sources <i data-icon="arrow"></i>
+        </button>
+      </footer>
+      <p id="status" role="status" class="sr"></p>
+      <noscript>Enable JavaScript to inspect the circuit.</noscript>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dlg-header">
+        <span class="eyebrow" id="dlg-category"></span
+        ><button id="dismiss" aria-label="Close dialog">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div id="dlg-content"></div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 export const stepSeconds = 1 / 30;
 export const habitatRadius = 3.64;
 export const tapDuration = .85;
+export const windTransitionSeconds = .9;
 export const habitatStart = [.42, 1.28];
 export const initialBaits = [[-1.68, .68], [1.97, -1.26]];
 export const baitNames = ["Fruit", "Yeast"];
@@ -33,8 +34,14 @@ export function canOccupy(x, z, padding = .12, terrain = obstacles) {
     && terrain.every(([ox, oz, radius]) => Math.hypot(x - ox, z - oz) >= radius + padding);
 }
 
+export function rampWind(from, to, elapsed) {
+  const progress = Math.max(0, Math.min(1, elapsed / windTransitionSeconds));
+  return from + (to - from) * progress * progress * (3 - 2 * progress);
+}
+
 // An illustrative downwind plume in scene units. This is not a fluid simulation.
 export function odorAt(x, z, { positions, enabled, wind }, time = 0) {
+  const strength = Math.abs(wind);
   let total = 0;
   for (let i = 0; i < positions.length; i++) {
     if (!enabled[i]) continue;
@@ -42,16 +49,14 @@ export function odorAt(x, z, { positions, enabled, wind }, time = 0) {
     const dx = x - sx;
     const dz = z - sz;
     const r2 = dx * dx + dz * dz;
-    let odor;
-    if (!wind) {
-      odor = Math.exp(-r2 / 1.46);
-    } else {
-      const along = dx * wind;
+    let odor = (1 - strength) * Math.exp(-r2 / 1.46);
+    if (strength) {
+      const along = dx * Math.sign(wind);
       const cross = dz - Math.sin(time * 1.6 - along * 2.4 + i) * .17 * Math.max(0, Math.min(1, along));
       const spread = .24 + Math.max(0, along) * .31;
       const puff = .84 + .16 * Math.sin(time * 4 - along * 4 + i);
-      odor = .69 * Math.exp(-r2 / .62)
-        + (along > 0 ? .57 * puff * Math.exp(-along / 2.15 - (cross / spread) ** 2 / 2) : 0);
+      odor += strength * (.69 * Math.exp(-r2 / .62)
+        + (along > 0 ? .57 * puff * Math.exp(-along / 2.15 - (cross / spread) ** 2 / 2) : 0));
     }
     total = Math.max(total, odor * (i === 0 ? 1 : .82));
   }
@@ -153,9 +158,10 @@ export function stepRoam(state, settings) {
   }
   const angle = Math.atan2(tz, tx) - state.heading;
   const difference = Math.atan2(Math.sin(angle), Math.cos(angle));
-  state.heading += Math.max(-4.2 * dt, Math.min(4.2 * dt, difference));
-  const nx = x + Math.cos(state.heading) * speed * dt;
-  const nz = z + Math.sin(state.heading) * speed * dt;
+  const movement = dt * (settings.movementScale ?? 1);
+  state.heading += Math.max(-4.2 * movement, Math.min(4.2 * movement, difference));
+  const nx = x + Math.cos(state.heading) * speed * movement;
+  const nz = z + Math.sin(state.heading) * speed * movement;
   if (canOccupy(nx, nz, .12, terrain)) {
     state.x = nx;
     state.z = nz;

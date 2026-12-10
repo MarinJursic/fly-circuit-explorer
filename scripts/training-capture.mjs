@@ -7,15 +7,17 @@ import { chromium } from "playwright";
 
 const output = "outputs";
 const screenshotDir = "docs/screens";
-const url = pathToFileURL(resolve(output, "Teach-a-Fly.html")).href;
+const activeUrl = pathToFileURL(resolve(output, "Fly-Lab.html")).href;
+const archiveUrl = pathToFileURL(resolve(output, "Teach-a-Fly.html")).href;
+const recordingFilm = process.argv.includes("--recording-film");
 const browser = await chromium.launch({
   channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
   args: ["--enable-unsafe-swiftshader"],
 });
 const ready = async (page, workspace = "habitat") => {
-  await page.goto(url);
+  await page.goto(workspace === "habitat" ? activeUrl : archiveUrl);
   if (workspace === "train") await page.getByRole("button", { name: "Train", exact: true }).click();
-  await page.locator(`#arena[data-renderer="webgl"][data-workspace="${workspace}"]`).waitFor();
+  await page.locator(`#arena[data-renderer="webgl"][data-workspace="${workspace === "train" ? "train" : "habitat"}"]`).waitFor();
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 };
@@ -28,40 +30,43 @@ try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await ready(desktop);
   await shot(desktop, "Habitat-Desktop.png", true);
-  await desktop.locator("#habitat-state").filter({ hasText: "Feeding at fruit" }).waitFor();
+  await desktop.locator("#habitat-state").filter({ hasText: "Eating fruit" }).waitFor();
   await desktop.mouse.move(0, 0);
   await shot(desktop, "Habitat-Feeding.png", true);
-  await desktop.emulateMedia({ reducedMotion: "reduce" });
-  await ready(desktop, "train");
-  await shot(desktop, "Training-Desktop.png", true);
-  await desktop.locator("#scents-toggle").click();
-  await desktop.locator("#reward-a").selectOption("1");
-  await desktop.locator("#scents-close").click();
-  // Select A and show a rewarded trial without removing the alternate option.
-  await desktop.evaluate(() => { Math.random = () => 0.1; });
-  await desktop.locator("#next-trial").click();
-  await desktop.getByRole("status").filter({ hasText: "Scent A · Rewarded" }).waitFor();
-  await desktop.mouse.move(0, 0);
-  await shot(desktop, "Training-Activation.png", true);
+  if (!recordingFilm) {
+    await desktop.emulateMedia({ reducedMotion: "reduce" });
+    await ready(desktop, "train");
+    await shot(desktop, "Training-Desktop.png", true);
+    await desktop.locator("#scents-toggle").click();
+    await desktop.locator("#reward-a").selectOption("1");
+    await desktop.locator("#scents-close").click();
+    // Select A and show a rewarded trial without removing the alternate option.
+    await desktop.evaluate(() => { Math.random = () => 0.1; });
+    await desktop.locator("#next-trial").click();
+    await desktop.getByRole("status").filter({ hasText: "Scent A · Rewarded" }).waitFor();
+    await desktop.mouse.move(0, 0);
+    await shot(desktop, "Training-Activation.png", true);
+  }
   await desktop.close();
   const mobile = await browser.newPage({
     viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
   });
   await ready(mobile);
   await shot(mobile, "Habitat-Mobile.png", true);
-  await ready(mobile, "train");
-  await shot(mobile, "Training-Mobile.png", true);
+  if (!recordingFilm) {
+    await ready(mobile, "train");
+    await shot(mobile, "Training-Mobile.png", true);
+  }
   await mobile.close();
 
   const habitatFilm = process.argv.includes("--habitat-film");
-  const recordingFilm = process.argv.includes("--recording-film");
   if (habitatFilm || recordingFilm || process.argv.includes("--film")) {
     const temp = await mkdtemp(join(tmpdir(), "training-capture-"));
     const ffmpeg = process.env.FFMPEG || "ffmpeg";
     try {
       const viewport = recordingFilm ? { width: 1152, height: 720 } : { width: 1120, height: 460 };
       const page = await browser.newPage({ viewport, recordVideo: { dir: temp, size: viewport } });
-      await ready(page, habitatFilm || recordingFilm ? "habitat" : "train");
+      await ready(page, recordingFilm ? "habitat" : habitatFilm ? "archived-habitat" : "train");
       if (!recordingFilm) await page.addStyleTag({ content: `
         html, body, #lab { margin: 0; width: 100%; }
         .lab-header, .dock-zone, .view-button, .follow-button, .wind-badge, .fly-hud, .habitat-tools, .habitat-hint, .scent-marker, .brain-heading, .brain-readouts {
