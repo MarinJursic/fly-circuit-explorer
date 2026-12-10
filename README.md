@@ -14,9 +14,9 @@ In the clip, **EPG** and **FC2A** are names for two different kinds of cells. Wa
 
 Explore opens into a full-screen habitat. Drag food or rocks, change the wind, or tap near the fly while it forages. The dark HUD replays electrical activity recorded inside a fruit fly's brain. It shows the voltage strength and strongest frequency in the displayed second while the simulated fly continues to explore.
 
-[![Silent demo. The fly moves while the brain recording plays. The pointer moves a food source and switches the wind.](public/media/Fly-Brain-Recording.gif)](https://neural-circuit-atlas.vercel.app/media/Fly-Brain-Recording.mp4)
+[![Silent demo. The fly moves while the brain recording plays. The pointer moves a food source and switches the wind.](public/media/Fly-Brain-Recording.gif)](public/media/Fly-Brain-Recording.mp4)
 
-[Open the live fly lab](https://neural-circuit-atlas.vercel.app/training.html) · [Play the silent MP4](https://neural-circuit-atlas.vercel.app/media/Fly-Brain-Recording.mp4) · [Habitat controls and recording source](docs/TRAINING.md#explore-the-habitat)
+[Play the silent MP4](public/media/Fly-Brain-Recording.mp4) · [Habitat controls and recording source](docs/TRAINING.md#explore-the-habitat)
 
 ## Train a fruit fly
 
@@ -24,7 +24,7 @@ Run a trial to see which scent the fly chooses. Open **Scents** or select either
 
 ![A scent moves, the fly follows a reward, and reconstructed neurons brighten as the model updates.](docs/media/Training-Showcase.gif)
 
-The reward learner predicted the next choice better than the previous-choice baseline on 14 of 18 held-out sessions. Average log loss dropped from **0.666** to **0.648**. Lower is better. [Open the live fly lab](https://neural-circuit-atlas.vercel.app/training.html) · [Methods and sources](docs/TRAINING.md)
+The reward learner predicted the next choice better than the previous-choice baseline on 14 of 18 held-out sessions. Average log loss dropped from **0.666** to **0.648**. Lower is better. [Open the local lab](http://127.0.0.1:4173/training.html) · [Methods and sources](docs/TRAINING.md)
 
 ## What the results show
 
